@@ -56,6 +56,8 @@ test('agency contact details and CNAME match exact requirements', () => {
   assert.equal(AGENCY_INFO.whatsappHref, 'https://wa.me/923102908090');
   assert.equal(AGENCY_INFO.websiteUrl, 'https://www.rexmedia.ae');
   assert.equal(AGENCY_INFO.websiteLabel, 'www.rexmedia.ae');
+  assert.equal(AGENCY_INFO.instagramHandle, '@rexmedia.ae');
+  assert.equal(AGENCY_INFO.instagramUrl, 'https://www.instagram.com/rexmedia.ae/');
 
   const cname = fs.readFileSync(path.resolve(process.cwd(), 'public/CNAME'), 'utf8').trim();
   assert.equal(cname, CLIENT_PROFILE.subdomain);

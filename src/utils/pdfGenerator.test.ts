@@ -26,19 +26,40 @@ test('branded PDF generator produces multi-page document with logos, links, exac
   assert.ok(result.externalLinks.includes('https://wa.me/923102908090'));
   assert.ok(result.externalLinks.includes('tel:+923102908090'));
   assert.ok(result.externalLinks.includes('https://www.rexmedia.ae'));
+  assert.ok(result.externalLinks.includes('https://www.instagram.com/rexmedia.ae/'));
+  assert.ok(joined.includes('@rexmedia.ae'), 'PDF must include Rex Media Instagram handle @rexmedia.ae');
   assert.ok(result.externalLinks.includes('https://fifty-seven.ae/'));
   assert.ok(result.externalLinks.includes('https://www.instagram.com/byfiftyseven/reels/'));
 
-  // Zero hyphens or dashes in rendered PDF text
+  // Zero hyphens, dashes, or unresolved template values in rendered PDF text
   for (const line of result.renderedLines) {
     assert.equal(
       /[-–—]/.test(line),
       false,
       `Found forbidden hyphen or dash in PDF line: "${line}"`,
     );
+    assert.equal(
+      /\b(undefined|NaN)\b/.test(line),
+      false,
+      `Found unresolved value in PDF line: "${line}"`,
+    );
   }
 
   // Non-trivial PDF byte output (embedded PNG logos + multi-page layout)
   const buffer = result.doc.output('arraybuffer');
   assert.ok(buffer.byteLength > 15000, 'PDF output bytes should be > 15KB');
+
+  // Strict editorial layout balance: exact 9 pages (1 Cover + 8 balanced chapters), zero box overflows, zero orphan pages
+  assert.equal(result.pageCount, 9, `Expected exact 9 balanced pages (Cover + 8 chapters), got ${result.pageCount}`);
+  assert.equal(result.boxOverflows, 0, `Detected ${result.boxOverflows} text-to-box overflows in PDF`);
+  for (const m of result.pageMetrics) {
+    assert.ok(
+      m.maxY >= 180,
+      `Page ${m.page} (${m.label}) looks sparse/orphaned (maxY=${m.maxY}mm < 180mm)`,
+    );
+    assert.ok(
+      m.maxY <= 278,
+      `Page ${m.page} (${m.label}) collides with footer zone (maxY=${m.maxY}mm > 278mm)`,
+    );
+  }
 });

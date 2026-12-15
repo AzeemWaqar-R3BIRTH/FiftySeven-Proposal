@@ -809,6 +809,15 @@ export const ProposalChapters: React.FC<ProposalChaptersProps> = ({
               >
                 {AGENCY_INFO.websiteLabel}
               </a>
+              <span aria-hidden="true">·</span>
+              <a
+                href={AGENCY_INFO.instagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-[#FFCA28]"
+              >
+                {AGENCY_INFO.instagramHandle}
+              </a>
             </div>
           </div>
 

@@ -6,6 +6,8 @@ export interface AgencyInfo {
   whatsappHref: string;
   websiteUrl: string;
   websiteLabel: string;
+  instagramHandle: string;
+  instagramUrl: string;
 }
 
 export interface ClientProfile {
@@ -121,6 +123,8 @@ export const AGENCY_INFO: AgencyInfo = {
   whatsappHref: 'https://wa.me/923102908090',
   websiteUrl: 'https://www.rexmedia.ae',
   websiteLabel: 'www.rexmedia.ae',
+  instagramHandle: '@rexmedia.ae',
+  instagramUrl: 'https://www.instagram.com/rexmedia.ae/',
 };
 
 export const CLIENT_PROFILE: ClientProfile = {
