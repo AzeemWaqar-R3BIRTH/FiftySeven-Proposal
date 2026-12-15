@@ -1,0 +1,58 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-stone: #F2EFE9;
+  --color-ivory: #FAF8F4;
+  --color-forest: #093B32;
+  --color-gold: #FFCA28;
+  --color-sand: #E5C6A0;
+  --color-bronze: #7A522C;
+  --color-terracotta: #9A3412;
+  --color-leak-tint: #FBF6F1;
+  --color-obsidian: #121212;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    background-color: #FAF8F4;
+    color: #093B32;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  .font-mono-tabular {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.band-border {
+  border-color: rgba(9, 59, 50, 0.14);
+}
+
+.band-border-dark {
+  border-color: rgba(229, 198, 160, 0.2);
+}
+
+/* Custom adaptive cursor active on fine pointer devices only */
+@media (hover: hover) and (pointer: fine) {
+  body.custom-cursor-active,
+  body.custom-cursor-active * {
+    cursor: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
