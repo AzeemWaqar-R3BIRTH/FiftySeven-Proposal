@@ -25,21 +25,21 @@ export const StickyHeader: React.FC<StickyHeaderProps> = ({
   return (
     <header
       data-cursor-theme="light"
-      className="sticky top-0 z-30 border-b band-border bg-[#FAF8F4]/95"
+      className="sticky top-0 z-30 overflow-x-clip border-b band-border bg-[#FAF8F4]/95"
     >
       <div className="mx-auto flex max-w-[1360px] items-center justify-between gap-2 px-3 py-2.5 sm:gap-4 sm:px-6 sm:py-3 lg:gap-8 lg:px-8">
         {/* Left Zone: Rex Media dark logo + vertical hairline + Client Brand Name */}
         <a
           href="#chapter-01"
-          className="flex items-center gap-1.5 whitespace-nowrap shrink-0 sm:gap-3"
+          className="flex min-w-0 items-center gap-1.5 sm:gap-3"
           aria-label="Rex Media and fifty seven proposal top"
         >
           <RexMediaLogo
             initialSurface="light"
-            className="h-5 w-auto sm:h-7"
+            className="h-[18px] w-auto shrink-0 sm:h-7"
           />
-          <span className="h-3.5 w-px bg-[#093B32]/20 sm:h-5" aria-hidden="true" />
-          <span className="font-display text-[11px] font-semibold tracking-wide text-[#093B32] sm:text-base">
+          <span className="h-3.5 w-px shrink-0 bg-[#093B32]/20 sm:h-5" aria-hidden="true" />
+          <span className="font-display truncate text-[11px] font-semibold tracking-wide text-[#093B32] sm:text-base">
             {CLIENT_PROFILE.brandName}
           </span>
         </a>

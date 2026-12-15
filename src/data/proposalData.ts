@@ -173,7 +173,7 @@ export const CHAPTERS: ChapterMeta[] = [
     number: '04',
     shortNavLabel: '04 · System',
     title: 'Core Growth Architecture',
-    eyebrow: 'Chapter 04 · Interactive 3D System Blueprint',
+    eyebrow: 'Chapter 04 · Interactive 2D System Blueprint',
   },
   {
     id: 'chapter-05',

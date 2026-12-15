@@ -78,16 +78,16 @@ export const BookingModal: React.FC<BookingModalProps> = ({ open, onClose }) => 
       aria-modal="true"
       aria-labelledby="booking-modal-title"
       data-cursor-theme="light"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#093B32]/80 p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#093B32]/80 p-3 sm:p-4"
     >
-      <div className="max-h-[92vh] w-full max-w-2xl overflow-y-auto border border-[#093B32]/20 bg-[#FAF8F4] text-[#093B32]">
+      <div className="max-h-[90dvh] w-full max-w-2xl overflow-y-auto border border-[#093B32]/20 bg-[#FAF8F4] text-[#093B32]">
         {/* Header */}
-        <div className="flex items-start justify-between gap-4 border-b band-border bg-[#093B32] px-6 py-5 text-[#FAF8F4]" data-cursor-theme="dark">
-          <div>
-            <p className="font-mono-tabular text-[11px] uppercase tracking-[0.18em] text-[#FFCA28]">
+        <div className="flex items-start justify-between gap-3 border-b band-border bg-[#093B32] px-4 py-4 text-[#FAF8F4] sm:gap-4 sm:px-6 sm:py-5" data-cursor-theme="dark">
+          <div className="min-w-0">
+            <p className="font-mono-tabular text-[11px] uppercase tracking-[0.16em] text-[#FFCA28] sm:tracking-[0.18em]">
               Order Your Growth · Cross Device Brief
             </p>
-            <h2 id="booking-modal-title" className="font-display mt-1 text-2xl text-[#FAF8F4]">
+            <h2 id="booking-modal-title" className="font-display mt-1 text-xl text-[#FAF8F4] sm:text-2xl">
               Confirm Scope with {AGENCY_INFO.name}
             </h2>
           </div>
@@ -95,13 +95,13 @@ export const BookingModal: React.FC<BookingModalProps> = ({ open, onClose }) => 
             type="button"
             onClick={onClose}
             aria-label="Close booking dialog"
-            className="inline-flex min-h-[40px] min-w-[40px] items-center justify-center border border-[#E5C6A0]/30 text-[#FAF8F4] transition-colors hover:border-[#FFCA28] hover:text-[#FFCA28]"
+            className="inline-flex min-h-[40px] min-w-[40px] shrink-0 items-center justify-center border border-[#E5C6A0]/30 text-[#FAF8F4] transition-colors hover:border-[#FFCA28] hover:text-[#FFCA28]"
           >
             <X className="h-4 w-4" />
           </button>
         </div>
 
-        <div className="space-y-5 p-6">
+        <div className="space-y-4 p-4 sm:space-y-5 sm:p-6">
           {/* Scope & Optional Contact Fields */}
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div className="sm:col-span-2">
@@ -166,12 +166,12 @@ export const BookingModal: React.FC<BookingModalProps> = ({ open, onClose }) => 
           </div>
 
           {/* Live Message Preview */}
-          <div className="border band-border bg-[#F2EFE9] p-4">
-            <div className="mb-2 flex items-center justify-between gap-2">
+          <div className="border band-border bg-[#F2EFE9] p-3.5 sm:p-4">
+            <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
               <span className="font-mono-tabular text-[11px] uppercase tracking-[0.14em] text-[#7A522C]">
                 Live Brief Preview
               </span>
-              <div className="flex items-center gap-2">
+              <div className="flex flex-wrap items-center gap-2">
                 <button
                   type="button"
                   onClick={() => handleCopy('email', AGENCY_INFO.email)}
@@ -190,7 +190,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({ open, onClose }) => 
                 </button>
               </div>
             </div>
-            <pre className="whitespace-pre-wrap font-sans text-xs leading-relaxed text-[#093B32]/90">
+            <pre className="whitespace-pre-wrap break-words font-sans text-xs leading-relaxed text-[#093B32]/90">
               {messagePreview}
             </pre>
           </div>

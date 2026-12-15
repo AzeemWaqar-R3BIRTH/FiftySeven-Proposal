@@ -60,29 +60,29 @@ export const ProposalChapters: React.FC<ProposalChaptersProps> = ({
       <section
         id="chapter-01"
         data-cursor-theme="light"
-        className="scroll-mt-20 border-b band-border bg-[#FAF8F4] px-4 py-16 sm:px-6 lg:px-8 lg:py-24"
+        className="scroll-mt-20 border-b band-border bg-[#FAF8F4] px-4 py-12 sm:px-6 sm:py-16 lg:px-8 lg:py-24"
       >
         <div className="mx-auto max-w-[1200px]">
           <p className="font-mono-tabular text-xs font-semibold uppercase tracking-[0.18em] text-[#7A522C]">
             {CHAPTERS[0].eyebrow}
           </p>
 
-          <h1 className="font-display mt-4 max-w-4xl text-3xl font-semibold leading-[1.12] tracking-tight text-[#093B32] sm:text-5xl">
+          <h1 className="font-display mt-4 max-w-4xl text-[26px] font-semibold leading-[1.15] tracking-tight text-[#093B32] sm:text-4xl lg:text-5xl">
             {CHAPTER_01_HOOK}
           </h1>
 
-          <p className="mt-6 max-w-3xl text-base leading-relaxed text-[#093B32]/80 sm:text-lg">
+          <p className="mt-5 max-w-3xl text-sm leading-relaxed text-[#093B32]/80 sm:mt-6 sm:text-lg">
             {CHAPTER_01_SUBHOOK}
           </p>
 
           {/* Verified Client & Branch Snapshot Card */}
-          <div className="mt-10 border band-border bg-[#F2EFE9] p-6 sm:p-8">
-            <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-start">
+          <div className="mt-8 border band-border bg-[#F2EFE9] p-4 sm:mt-10 sm:p-8">
+            <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-start lg:gap-6">
               <div className="max-w-2xl">
-                <p className="font-mono-tabular text-xs uppercase tracking-[0.16em] text-[#7A522C]">
+                <p className="font-mono-tabular text-[11px] uppercase tracking-[0.15em] text-[#7A522C] sm:text-xs sm:tracking-[0.16em]">
                   Verified Brand Audit Baseline · {CLIENT_PROFILE.displayWordmark}
                 </p>
-                <h2 className="font-display mt-2 text-2xl font-semibold text-[#093B32]">
+                <h2 className="font-display mt-2 text-xl font-semibold text-[#093B32] sm:text-2xl">
                   {CLIENT_PROFILE.industry}
                 </h2>
                 <p className="mt-2 text-sm text-[#093B32]/80">
@@ -93,12 +93,12 @@ export const ProposalChapters: React.FC<ProposalChaptersProps> = ({
                 </p>
               </div>
 
-              <div className="flex flex-wrap gap-2.5 shrink-0">
+              <div className="flex flex-wrap gap-2 shrink-0 sm:gap-2.5">
                 <a
                   href={CLIENT_PROFILE.instagramUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-[42px] items-center gap-2 border border-[#093B32]/25 bg-[#FAF8F4] px-4 py-2 text-xs font-semibold text-[#093B32] transition-colors hover:border-[#093B32]"
+                  className="inline-flex min-h-[40px] items-center gap-2 border border-[#093B32]/25 bg-[#FAF8F4] px-3 py-2 text-xs font-semibold text-[#093B32] transition-colors hover:border-[#093B32] sm:min-h-[42px] sm:px-4"
                 >
                   <Instagram className="h-3.5 w-3.5 text-[#7A522C]" />
                   <span>{CLIENT_PROFILE.instagramHandle} Reels</span>
@@ -109,7 +109,7 @@ export const ProposalChapters: React.FC<ProposalChaptersProps> = ({
                   href={CLIENT_PROFILE.websiteUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-[42px] items-center gap-2 border border-[#093B32]/25 bg-[#FAF8F4] px-4 py-2 text-xs font-semibold text-[#093B32] transition-colors hover:border-[#093B32]"
+                  className="inline-flex min-h-[40px] items-center gap-2 border border-[#093B32]/25 bg-[#FAF8F4] px-3 py-2 text-xs font-semibold text-[#093B32] transition-colors hover:border-[#093B32] sm:min-h-[42px] sm:px-4"
                 >
                   <Globe className="h-3.5 w-3.5 text-[#7A522C]" />
                   <span>{CLIENT_PROFILE.websiteLabel}</span>
@@ -120,7 +120,7 @@ export const ProposalChapters: React.FC<ProposalChaptersProps> = ({
                   href={CLIENT_PROFILE.mapsQueryUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-[42px] items-center gap-2 border border-[#093B32]/25 bg-[#FAF8F4] px-4 py-2 text-xs font-semibold text-[#093B32] transition-colors hover:border-[#093B32]"
+                  className="inline-flex min-h-[40px] items-center gap-2 border border-[#093B32]/25 bg-[#FAF8F4] px-3 py-2 text-xs font-semibold text-[#093B32] transition-colors hover:border-[#093B32] sm:min-h-[42px] sm:px-4"
                 >
                   <MapPin className="h-3.5 w-3.5 text-[#7A522C]" />
                   <span>Dubai Atelier Hub</span>
@@ -379,20 +379,20 @@ export const ProposalChapters: React.FC<ProposalChaptersProps> = ({
       <section
         id="chapter-04"
         data-cursor-theme="dark"
-        className="scroll-mt-20 border-b band-border-dark bg-[#093B32] px-4 py-16 text-[#FAF8F4] sm:px-6 lg:px-8 lg:py-24"
+        className="scroll-mt-20 border-b band-border-dark bg-[#093B32] px-4 py-12 text-[#FAF8F4] sm:px-6 sm:py-16 lg:px-8 lg:py-24"
       >
         <div className="mx-auto max-w-[1200px]">
           <p className="font-mono-tabular text-xs font-semibold uppercase tracking-[0.18em] text-[#FFCA28]">
             {CHAPTERS[3].eyebrow}
           </p>
-          <h2 className="font-display mt-3 max-w-3xl text-3xl font-semibold text-[#FAF8F4] sm:text-4xl">
+          <h2 className="font-display mt-3 max-w-3xl text-2xl font-semibold text-[#FAF8F4] sm:text-4xl">
             {CHAPTERS[3].title}
           </h2>
-          <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#E5C6A0]">
-            Explore the eight interconnected commercial stations orbiting the fifty seven Couture Atelier vessel. Rotate the stage, filter by growth pillar, or inspect any station below.
+          <p className="mt-4 max-w-2xl text-sm leading-relaxed text-[#E5C6A0] sm:text-base">
+            Explore the eight bespoke fashion growth stations arranged around the fifty seven Couture Atelier 2D Blueprint. Tap any station on the diagram or filter by growth pillar to inspect its full commercial role.
           </p>
 
-          <div className="mt-10">
+          <div className="mt-8 sm:mt-10">
             <GrowthArchitecture3D
               soundEnabled={soundEnabled}
               onToggleSound={onToggleSound}
@@ -617,16 +617,16 @@ export const ProposalChapters: React.FC<ProposalChaptersProps> = ({
           {/* Dark #093B32 Confirmed Retainer Banner */}
           <div
             data-cursor-theme="dark"
-            className="mt-8 border border-[#E5C6A0]/30 bg-[#093B32] p-6 text-[#FAF8F4] sm:p-8"
+            className="mt-8 border border-[#E5C6A0]/30 bg-[#093B32] p-5 text-[#FAF8F4] sm:p-8"
           >
-            <div className="flex flex-col justify-between gap-6 sm:flex-row sm:items-end">
+            <div className="flex flex-col justify-between gap-5 sm:flex-row sm:items-end sm:gap-6">
               <div>
                 <p className="font-mono-tabular text-xs uppercase tracking-[0.18em] text-[#FFCA28]">
                   Confirmed Monthly Growth Retainer
                 </p>
-                <p className="font-display mt-2 text-4xl font-semibold tracking-tight text-[#FAF8F4] sm:text-5xl">
+                <p className="font-display mt-2 text-3xl font-semibold tracking-tight text-[#FAF8F4] sm:text-5xl">
                   <span className="font-mono-tabular">{formatAed(TOTAL_MONTHLY_INVESTMENT)}</span>{' '}
-                  <span className="ml-1 text-lg font-normal text-[#E5C6A0]">per month</span>
+                  <span className="ml-1 text-base font-normal text-[#E5C6A0] sm:text-lg">per month</span>
                 </p>
                 <p className="mt-2 text-sm text-[#E5C6A0]">
                   Paid advertising media budget remains separate and funded directly in your own ad accounts.
@@ -636,7 +636,7 @@ export const ProposalChapters: React.FC<ProposalChaptersProps> = ({
               <button
                 type="button"
                 onClick={onOpenBooking}
-                className="inline-flex min-h-[46px] items-center justify-center bg-[#FFCA28] px-6 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-[#093B32] transition-colors hover:bg-[#FAF8F4] whitespace-nowrap shrink-0"
+                className="inline-flex min-h-[46px] w-full items-center justify-center bg-[#FFCA28] px-6 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-[#093B32] transition-colors hover:bg-[#FAF8F4] sm:w-auto whitespace-nowrap shrink-0"
               >
                 Order Your Growth
               </button>
@@ -655,13 +655,13 @@ export const ProposalChapters: React.FC<ProposalChaptersProps> = ({
               {GROWTH_SERVICES.map((svc) => (
                 <div
                   key={svc.id}
-                  className="flex flex-col justify-between gap-3 p-5 sm:flex-row sm:items-center"
+                  className="flex flex-col justify-between gap-3 p-4 sm:flex-row sm:items-center sm:p-5"
                 >
-                  <div className="min-w-0 pr-4">
+                  <div className="min-w-0 sm:pr-4">
                     <p className="font-mono-tabular text-xs uppercase tracking-[0.12em] text-[#7A522C]">
                       {svc.index} · {svc.classification}
                     </p>
-                    <h3 className="font-display mt-1 text-xl font-semibold text-[#093B32]">
+                    <h3 className="font-display mt-1 text-lg font-semibold text-[#093B32] sm:text-xl">
                       {svc.title}
                     </h3>
                     <p className="mt-1 text-sm text-[#093B32]/80">
@@ -735,13 +735,13 @@ export const ProposalChapters: React.FC<ProposalChaptersProps> = ({
               Choose your preferred channel to lock onboarding dates, or download the complete branded PDF proposal for internal review.
             </p>
 
-            <div className="mt-6 flex flex-wrap gap-3">
+            <div className="mt-6 grid grid-cols-1 gap-2.5 sm:flex sm:flex-wrap sm:gap-3">
               <button
                 type="button"
                 onClick={onOpenBooking}
-                className="inline-flex min-h-[44px] items-center gap-2 bg-[#FFCA28] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.12em] text-[#093B32] transition-colors hover:bg-[#FAF8F4] whitespace-nowrap"
+                className="inline-flex min-h-[44px] items-center justify-center gap-2 bg-[#FFCA28] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.12em] text-[#093B32] transition-colors hover:bg-[#FAF8F4] sm:justify-start whitespace-nowrap"
               >
-                <Mail className="h-4 w-4" />
+                <Mail className="h-4 w-4 shrink-0" />
                 <span>Open Email & Booking Options</span>
               </button>
 
@@ -749,26 +749,26 @@ export const ProposalChapters: React.FC<ProposalChaptersProps> = ({
                 href={AGENCY_INFO.whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex min-h-[44px] items-center gap-2 border border-[#E5C6A0]/40 px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.1em] text-[#FAF8F4] transition-colors hover:border-[#FFCA28] hover:text-[#FFCA28] whitespace-nowrap"
+                className="inline-flex min-h-[44px] items-center justify-center gap-2 border border-[#E5C6A0]/40 px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.1em] text-[#FAF8F4] transition-colors hover:border-[#FFCA28] hover:text-[#FFCA28] sm:justify-start whitespace-nowrap"
               >
-                <MessageSquare className="h-4 w-4 text-[#FFCA28]" />
+                <MessageSquare className="h-4 w-4 shrink-0 text-[#FFCA28]" />
                 <span>WhatsApp {AGENCY_INFO.phoneDisplay}</span>
               </a>
 
               <a
                 href={AGENCY_INFO.phoneHref}
-                className="inline-flex min-h-[44px] items-center gap-2 border border-[#E5C6A0]/40 px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.1em] text-[#FAF8F4] transition-colors hover:border-[#FFCA28] hover:text-[#FFCA28] whitespace-nowrap"
+                className="inline-flex min-h-[44px] items-center justify-center gap-2 border border-[#E5C6A0]/40 px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.1em] text-[#FAF8F4] transition-colors hover:border-[#FFCA28] hover:text-[#FFCA28] sm:justify-start whitespace-nowrap"
               >
-                <Phone className="h-4 w-4" />
+                <Phone className="h-4 w-4 shrink-0" />
                 <span>Call {AGENCY_INFO.phoneDisplay}</span>
               </a>
 
               <button
                 type="button"
                 onClick={onDownloadPdf}
-                className="inline-flex min-h-[44px] items-center gap-2 border border-[#FAF8F4]/50 bg-[#072E27] px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.1em] text-[#FAF8F4] transition-colors hover:border-[#FFCA28] hover:text-[#FFCA28] whitespace-nowrap"
+                className="inline-flex min-h-[44px] items-center justify-center gap-2 border border-[#FAF8F4]/50 bg-[#072E27] px-4 py-2.5 text-xs font-semibold uppercase tracking-[0.1em] text-[#FAF8F4] transition-colors hover:border-[#FFCA28] hover:text-[#FFCA28] sm:justify-start whitespace-nowrap"
               >
-                <FileDown className="h-4 w-4" />
+                <FileDown className="h-4 w-4 shrink-0" />
                 <span>Download Full Proposal PDF</span>
               </button>
             </div>
@@ -792,7 +792,7 @@ export const ProposalChapters: React.FC<ProposalChaptersProps> = ({
             <p className="mt-3 text-sm text-[#E5C6A0]">
               Prepared exclusively for {CLIENT_PROFILE.brandName} · {CLIENT_PROFILE.subdomain}
             </p>
-            <div className="mt-2 flex flex-wrap items-center gap-4 text-xs text-[#FAF8F4]/80">
+            <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs text-[#FAF8F4]/80 sm:gap-4">
               <a href={`mailto:${AGENCY_INFO.email}`} className="hover:text-[#FFCA28]">
                 {AGENCY_INFO.email}
               </a>
@@ -816,7 +816,7 @@ export const ProposalChapters: React.FC<ProposalChaptersProps> = ({
             <button
               type="button"
               onClick={onReplayEntrance}
-              className="inline-flex min-h-[42px] items-center gap-2 border border-[#E5C6A0]/40 px-4 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-[#FFCA28] transition-colors hover:border-[#FFCA28] hover:bg-[#FAF8F4] hover:text-[#093B32] whitespace-nowrap"
+              className="inline-flex min-h-[42px] w-full items-center justify-center gap-2 border border-[#E5C6A0]/40 px-4 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-[#FFCA28] transition-colors hover:border-[#FFCA28] hover:bg-[#FAF8F4] hover:text-[#093B32] sm:w-auto whitespace-nowrap"
             >
               <RotateCcw className="h-3.5 w-3.5" />
               <span>Replay 3D Entrance</span>

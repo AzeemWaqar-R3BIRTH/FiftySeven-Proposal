@@ -5,9 +5,13 @@ import { Volume2, VolumeX, ArrowRight, SkipForward } from 'lucide-react';
 import { CLIENT_PROFILE } from '../data/proposalData';
 import { audioEngine } from '../utils/audioEngine';
 import { RexMediaLogo } from './RexMediaLogo';
-import { DIVE_DURATION_SEC, evaluateDivePose } from '../utils/divePose';
 import {
-  buildCoutureAtelierVessel,
+  DIVE_DURATION_SEC,
+  computeResponsiveCameraFraming,
+  evaluateDivePose,
+} from '../utils/divePose';
+import {
+  buildCoutureBoutiquePortal,
   createSoftParticleTexture,
   detectSoftwareWebGL,
 } from '../utils/threeHelpers';
@@ -76,28 +80,25 @@ export const EntrancePortal3D: React.FC<EntrancePortal3DProps> = ({
     const height = container.clientHeight || window.innerHeight;
     const aspect = width / Math.max(1, height);
 
-    const getIdleFraming = (a: number): { fov: number; camPos: [number, number, number] } => {
-      if (a < 0.72) {
-        // Portrait mobile: pull back and aim slightly low so vessel sits cleanly above bottom dock
-        return { fov: 48, camPos: [0, 2.25, 8.6] };
-      }
-      if (a < 1.15) {
-        return { fov: 44, camPos: [0, 2.1, 7.1] };
-      }
-      return { fov: 40, camPos: [0, 1.98, 6.25] };
-    };
+    const getIdleFraming = (a: number) =>
+      computeResponsiveCameraFraming(a, 1.56, a < 0.85 ? 1.0 : 0.82, {
+        elevationRatio: a < 0.85 ? 0.14 : 0.16,
+        marginFactor: a < 0.85 ? 1.26 : 1.54,
+        portraitCenterShiftY: -0.14,
+      });
 
     const initialFraming = getIdleFraming(aspect);
     let baseFov = initialFraming.fov;
     let idleCamPos: [number, number, number] = initialFraming.camPos;
+    let idleLookAt: [number, number, number] = initialFraming.lookAt;
 
     const scene = new THREE.Scene();
     scene.background = new THREE.Color(0x093b32);
-    scene.fog = new THREE.FogExp2(0x093b32, 0.042);
+    scene.fog = new THREE.FogExp2(0x093b32, 0.032);
 
-    const camera = new THREE.PerspectiveCamera(baseFov, aspect, 0.1, 60);
+    const camera = new THREE.PerspectiveCamera(baseFov, aspect, 0.1, 70);
     camera.position.set(...idleCamPos);
-    camera.lookAt(0, -0.18, 0);
+    camera.lookAt(...idleLookAt);
 
     const renderer = new THREE.WebGLRenderer({
       antialias: !isSoftwareGl,
@@ -107,7 +108,7 @@ export const EntrancePortal3D: React.FC<EntrancePortal3DProps> = ({
     renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio, 2));
     renderer.outputColorSpace = THREE.SRGBColorSpace;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.12;
+    renderer.toneMappingExposure = 1.14;
     renderer.shadowMap.enabled = !isSoftwareGl;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     container.appendChild(renderer.domElement);
@@ -118,12 +119,12 @@ export const EntrancePortal3D: React.FC<EntrancePortal3DProps> = ({
     scene.environment = envTex;
     pmrem.dispose();
 
-    // 3-Point Warm/Cool Studio Lighting
-    const hemi = new THREE.HemisphereLight(0xd9e8e4, 0x2c1e16, 0.75);
+    // 3-Point Warm/Cool Boutique Studio Lighting
+    const hemi = new THREE.HemisphereLight(0xe4f0ec, 0x2c1e16, 0.85);
     scene.add(hemi);
 
-    const keyLight = new THREE.DirectionalLight(0xfff1d6, 2.2);
-    keyLight.position.set(4.5, 6.5, 4.5);
+    const keyLight = new THREE.DirectionalLight(0xfff1d6, 2.25);
+    keyLight.position.set(4.5, 6.8, 5.2);
     keyLight.castShadow = !isSoftwareGl;
     keyLight.shadow.mapSize.set(1024, 1024);
     keyLight.shadow.camera.left = -4;
@@ -134,24 +135,24 @@ export const EntrancePortal3D: React.FC<EntrancePortal3DProps> = ({
     keyLight.shadow.normalBias = 0.02;
     scene.add(keyLight);
 
-    const rimLight = new THREE.DirectionalLight(0xffca28, 1.15);
-    rimLight.position.set(-4.5, 3.8, -4.2);
+    const rimLight = new THREE.DirectionalLight(0xffca28, 1.25);
+    rimLight.position.set(-4.5, 4.2, -4.0);
     scene.add(rimLight);
 
     const maxAniso = renderer.capabilities.getMaxAnisotropy();
-    const vessel = buildCoutureAtelierVessel(maxAniso, !isSoftwareGl);
-    scene.add(vessel.root);
+    const portal = buildCoutureBoutiquePortal(maxAniso, !isSoftwareGl);
+    scene.add(portal.root);
 
-    // Rising golden silk & oud mist particles inside chamber
+    // Rising golden silk dust particles inside the couture archway salon
     const particleCount = 42;
     const pPositions = new Float32Array(particleCount * 3);
     const pSeeds = new Float32Array(particleCount);
     for (let i = 0; i < particleCount; i++) {
       const ang = (i / particleCount) * Math.PI * 2 * 3;
-      const r = 0.12 + ((i * 13) % 10) * 0.065;
+      const r = 0.14 + ((i * 13) % 10) * 0.055;
       pPositions[i * 3] = Math.cos(ang) * r;
-      pPositions[i * 3 + 1] = 0.18 + (i % 7) * 0.16;
-      pPositions[i * 3 + 2] = Math.sin(ang) * r;
+      pPositions[i * 3 + 1] = 0.24 + (i % 8) * 0.22;
+      pPositions[i * 3 + 2] = -0.25 + Math.sin(ang) * r;
       pSeeds[i] = i * 0.37;
     }
     const particleGeo = new THREE.BufferGeometry();
@@ -159,7 +160,7 @@ export const EntrancePortal3D: React.FC<EntrancePortal3DProps> = ({
     const particleTex = createSoftParticleTexture();
     const particleMat = new THREE.PointsMaterial({
       color: 0xffdf85,
-      size: 0.24,
+      size: 0.22,
       map: particleTex,
       transparent: true,
       opacity: 0.0,
@@ -173,7 +174,7 @@ export const EntrancePortal3D: React.FC<EntrancePortal3DProps> = ({
       renderer.compile(scene, camera);
     }
 
-    // Pointer parallax & simplified raycast click on vessel
+    // Pointer parallax & simplified raycast click on boutique doorway
     const pointerNdc = new THREE.Vector2(0, 0);
     const targetParallax = { x: 0, y: 0 };
     const raycaster = new THREE.Raycaster();
@@ -184,8 +185,8 @@ export const EntrancePortal3D: React.FC<EntrancePortal3DProps> = ({
       const nx = ((e.clientX - rect.left) / Math.max(1, rect.width)) * 2 - 1;
       const ny = -((e.clientY - rect.top) / Math.max(1, rect.height)) * 2 + 1;
       pointerNdc.set(nx, ny);
-      targetParallax.x = nx * 0.14;
-      targetParallax.y = ny * 0.09;
+      targetParallax.x = nx * 0.13;
+      targetParallax.y = ny * 0.06;
     };
 
     const onPointerDown = (e: PointerEvent) => {
@@ -194,7 +195,7 @@ export const EntrancePortal3D: React.FC<EntrancePortal3DProps> = ({
       pointerNdc.x = ((e.clientX - rect.left) / Math.max(1, rect.width)) * 2 - 1;
       pointerNdc.y = -((e.clientY - rect.top) / Math.max(1, rect.height)) * 2 + 1;
       raycaster.setFromCamera(pointerNdc, camera);
-      const hits = raycaster.intersectObject(vessel.raycastProxy, false);
+      const hits = raycaster.intersectObject(portal.raycastProxy, false);
       if (hits.length > 0) {
         triggerDive();
       }
@@ -210,6 +211,7 @@ export const EntrancePortal3D: React.FC<EntrancePortal3DProps> = ({
       const framing = getIdleFraming(a);
       baseFov = framing.fov;
       idleCamPos = framing.camPos;
+      idleLookAt = framing.lookAt;
       camera.aspect = a;
       camera.fov = baseFov;
       camera.updateProjectionMatrix();
@@ -246,27 +248,43 @@ export const EntrancePortal3D: React.FC<EntrancePortal3DProps> = ({
 
       if (diveStartMsRef.current !== null) {
         const elapsed = (now - diveStartMsRef.current) / 1000;
-        const pose = evaluateDivePose(elapsed, idleCamPos);
+        const pose = evaluateDivePose(elapsed, idleCamPos, idleLookAt);
 
-        vessel.claspPivot.rotation.x = pose.claspAngleRad;
-        vessel.lidPivot.rotation.x = -pose.lidAngleRad;
-        vessel.interiorGlowLight.intensity = pose.interiorGlow * 6.5;
-        vessel.mandalaDisc.rotation.z = idleTime * 0.85;
+        // Phase 1: Unlock central 57 brass boutique seal
+        const sealProgress = Math.min(1, pose.claspAngleRad / 1.38);
+        portal.claspSealPivot.rotation.z = pose.claspAngleRad * 1.6;
+        portal.claspSealPivot.position.y = 0.96 + sealProgress * 0.24;
+        portal.claspSealPivot.position.z = 0.21 + sealProgress * 0.28;
+        portal.claspSealPivot.scale.setScalar(Math.max(0.001, 1 - sealProgress));
+        portal.claspSealPivot.visible = sealProgress < 0.98;
 
-        vessel.portalRings.forEach((ring, idx) => {
-          ring.scale.setScalar(pose.ringPulse + idx * 0.04);
+        // Phase 2: Swing double couture doors wide outward past 90 degrees
+        portal.leftDoorPivot.rotation.y = -pose.lidAngleRad;
+        portal.rightDoorPivot.rotation.y = pose.lidAngleRad;
+
+        // Illuminate the couture gown silhouette inside the velvet salon
+        portal.mannequinGroup.rotation.y = idleTime * 0.55;
+        portal.interiorGlowLight.intensity = 0.7 + pose.interiorGlow * 6.4;
+        portal.floorMandala.rotation.z = idleTime * 0.75;
+
+        portal.portalRings.forEach((ring, idx) => {
+          ring.scale.setScalar(pose.ringPulse + idx * 0.06);
           const mat = ring.material as THREE.MeshStandardMaterial;
-          mat.emissiveIntensity = 0.4 + pose.interiorGlow * 1.9;
+          mat.emissiveIntensity = 0.45 + pose.interiorGlow * 1.95;
         });
 
         particleMat.opacity = pose.particleActivity * 0.88;
         const posAttr = particleGeo.getAttribute('position') as THREE.BufferAttribute;
         for (let i = 0; i < particleCount; i++) {
-          const baseY = 0.18 + ((i * 0.21 + elapsed * 0.95) % 1.85);
+          const baseY = 0.22 + ((i * 0.23 + elapsed * 0.92) % 1.95);
           posAttr.setY(i, baseY);
           posAttr.setX(i, posAttr.getX(i) + Math.sin(idleTime * 2 + pSeeds[i]) * 0.002);
         }
         posAttr.needsUpdate = true;
+
+        // Gently level root rotation before camera enters archway
+        portal.root.rotation.y *= 0.88;
+        portal.root.rotation.x *= 0.88;
 
         camera.position.set(...pose.cameraPos);
         _lookVec.set(...pose.lookAt);
@@ -288,13 +306,14 @@ export const EntrancePortal3D: React.FC<EntrancePortal3DProps> = ({
           return;
         }
       } else {
-        // Gentle idle couture box float & pointer parallax
-        vessel.root.position.y = Math.sin(idleTime * 1.2) * 0.045;
-        vessel.root.rotation.y += (targetParallax.x - vessel.root.rotation.y) * 0.08;
-        vessel.root.rotation.x += (-targetParallax.y * 0.5 - vessel.root.rotation.x) * 0.08;
-        vessel.mandalaDisc.rotation.z = idleTime * 0.25;
+        // Gentle idle boutique archway breath & pointer parallax
+        portal.root.position.y = Math.sin(idleTime * 1.15) * 0.032;
+        portal.root.rotation.y += (targetParallax.x - portal.root.rotation.y) * 0.08;
+        portal.root.rotation.x += (-targetParallax.y * 0.35 - portal.root.rotation.x) * 0.08;
+        portal.floorMandala.rotation.z = idleTime * 0.2;
+        portal.mannequinGroup.rotation.y = Math.sin(idleTime * 0.55) * 0.25;
         camera.position.set(...idleCamPos);
-        camera.lookAt(0, -0.18, 0);
+        camera.lookAt(...idleLookAt);
       }
 
       renderer.render(scene, camera);
@@ -316,9 +335,9 @@ export const EntrancePortal3D: React.FC<EntrancePortal3DProps> = ({
       renderer.domElement.removeEventListener('pointermove', onPointerMove);
       renderer.domElement.removeEventListener('pointerdown', onPointerDown);
 
-      vessel.disposables.geometries.forEach((g) => g.dispose());
-      vessel.disposables.materials.forEach((m) => m.dispose());
-      vessel.disposables.textures.forEach((t) => t.dispose());
+      portal.disposables.geometries.forEach((g) => g.dispose());
+      portal.disposables.materials.forEach((m) => m.dispose());
+      portal.disposables.textures.forEach((t) => t.dispose());
       particleGeo.dispose();
       particleMat.dispose();
       particleTex.dispose();
@@ -334,54 +353,59 @@ export const EntrancePortal3D: React.FC<EntrancePortal3DProps> = ({
     <div
       data-testid="entrance-portal-stage"
       data-cursor-theme="dark"
-      className="fixed inset-0 z-40 overflow-hidden bg-[#093B32] text-[#FAF8F4]"
+      className="fixed inset-0 z-40 h-[100dvh] w-full overflow-hidden bg-[#093B32] text-[#FAF8F4]"
     >
       {/* Isolated WebGL canvas mount */}
       <div ref={mountRef} className="absolute inset-0 h-full w-full" />
 
-      {/* Top Editorial Identity & Sound / Skip Controls */}
-      <div className="pointer-events-none absolute inset-x-0 top-0 z-10 flex items-start justify-between gap-4 px-5 pt-5 sm:px-8 sm:pt-7">
-        <div className="pointer-events-auto flex items-center gap-3">
+      {/* Top Editorial Identity & Sound / Skip Controls (Safe across 360px phones to wide desktops) */}
+      <div className="pointer-events-none absolute inset-x-0 top-0 z-10 flex items-center justify-between gap-2 px-3 pt-[max(0.85rem,env(safe-area-inset-top))] sm:px-8 sm:pt-7">
+        <div className="pointer-events-auto flex min-w-0 items-center gap-2 sm:gap-3">
           <RexMediaLogo
             initialSurface="dark"
-            className="h-7 w-auto sm:h-9"
+            className="h-5 w-auto shrink-0 sm:h-8"
           />
-          <span className="h-5 w-px bg-[#E5C6A0]/30" aria-hidden="true" />
-          <span className="font-display text-sm tracking-wide text-[#E5C6A0] sm:text-base whitespace-nowrap">
+          <span className="h-4 w-px shrink-0 bg-[#E5C6A0]/30 sm:h-5" aria-hidden="true" />
+          <span className="font-display truncate text-[11px] tracking-wide text-[#E5C6A0] sm:text-base">
             {CLIENT_PROFILE.displayWordmark}
           </span>
         </div>
 
-        <div className="pointer-events-auto flex items-center gap-2.5">
+        <div className="pointer-events-auto flex shrink-0 items-center gap-1.5 sm:gap-2.5">
           <button
             type="button"
             onClick={onToggleSound}
             aria-label={soundEnabled ? 'Mute sound' : 'Enable sound'}
-            className="inline-flex min-h-[40px] items-center gap-2 border border-[#E5C6A0]/35 bg-[#093B32]/90 px-3.5 py-2 text-xs font-medium tracking-wider text-[#FAF8F4] uppercase transition-colors hover:border-[#FFCA28] hover:text-[#FFCA28] whitespace-nowrap shrink-0"
+            className="inline-flex min-h-[38px] min-w-[38px] items-center justify-center gap-2 border border-[#E5C6A0]/35 bg-[#093B32]/90 px-2.5 py-2 text-xs font-medium tracking-wider text-[#FAF8F4] uppercase transition-colors hover:border-[#FFCA28] hover:text-[#FFCA28] sm:min-h-[40px] sm:px-3.5 whitespace-nowrap shrink-0"
           >
-            {soundEnabled ? <Volume2 className="h-3.5 w-3.5 text-[#FFCA28]" /> : <VolumeX className="h-3.5 w-3.5" />}
-            <span>{soundEnabled ? 'Sound On' : 'Sound Off'}</span>
+            {soundEnabled ? (
+              <Volume2 className="h-3.5 w-3.5 text-[#FFCA28]" />
+            ) : (
+              <VolumeX className="h-3.5 w-3.5" />
+            )}
+            <span className="hidden sm:inline">{soundEnabled ? 'Sound On' : 'Sound Off'}</span>
           </button>
 
           <button
             type="button"
             onClick={skipImmediately}
-            className="inline-flex min-h-[40px] items-center gap-1.5 border border-[#E5C6A0]/35 bg-[#093B32]/90 px-3.5 py-2 text-xs font-medium tracking-wider text-[#E5C6A0] uppercase transition-colors hover:border-[#FAF8F4] hover:text-[#FAF8F4] whitespace-nowrap shrink-0"
+            className="inline-flex min-h-[38px] items-center gap-1.5 border border-[#E5C6A0]/35 bg-[#093B32]/90 px-2.5 py-2 text-[11px] font-medium tracking-wider text-[#E5C6A0] uppercase transition-colors hover:border-[#FAF8F4] hover:text-[#FAF8F4] sm:min-h-[40px] sm:px-3.5 sm:text-xs whitespace-nowrap shrink-0"
           >
-            <span>Skip Intro</span>
+            <span className="sm:hidden">Skip</span>
+            <span className="hidden sm:inline">Skip Intro</span>
             <SkipForward className="h-3.5 w-3.5" />
           </button>
         </div>
       </div>
 
       {/* Bottom Compact Non-Blocking Dock */}
-      <div className="pointer-events-none absolute inset-x-0 bottom-5 z-10 flex flex-col items-center px-4 sm:bottom-7">
-        <div className="pointer-events-auto flex w-full max-w-xl flex-col items-center gap-3 border border-[#E5C6A0]/25 bg-[#093B32]/92 px-5 py-4 text-center sm:flex-row sm:justify-between sm:text-left">
+      <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 flex flex-col items-center px-3 pb-[max(0.85rem,env(safe-area-inset-bottom))] sm:px-4 sm:pb-6">
+        <div className="pointer-events-auto flex w-full max-w-3xl flex-col items-center gap-2.5 border border-[#E5C6A0]/25 bg-[#093B32]/92 px-4 py-3.5 text-center sm:flex-row sm:justify-between sm:gap-6 sm:px-6 sm:py-3.5 sm:text-left">
           <div className="min-w-0">
-            <p className="font-mono-tabular text-[11px] uppercase tracking-[0.18em] text-[#E5C6A0]">
+            <p className="font-mono-tabular text-[10px] uppercase tracking-[0.16em] text-[#E5C6A0] sm:text-[11px] sm:tracking-[0.18em]">
               Commercial Growth Proposal
             </p>
-            <p className="font-display mt-0.5 text-base text-[#FAF8F4] sm:text-lg">
+            <p className="font-display mt-0.5 text-sm text-[#FAF8F4] sm:text-lg">
               {CLIENT_PROFILE.brandName} · Dubai Couture Atelier
             </p>
           </div>
@@ -390,14 +414,16 @@ export const EntrancePortal3D: React.FC<EntrancePortal3DProps> = ({
             type="button"
             onClick={triggerDive}
             disabled={isDiving}
-            className="inline-flex min-h-[44px] items-center justify-center gap-2 bg-[#FFCA28] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.12em] text-[#093B32] transition-colors hover:bg-[#FAF8F4] disabled:opacity-75 whitespace-nowrap shrink-0"
+            className="inline-flex min-h-[42px] w-full items-center justify-center gap-2 bg-[#FFCA28] px-4 py-2.5 text-[11px] font-semibold uppercase tracking-[0.11em] text-[#093B32] transition-colors hover:bg-[#FAF8F4] disabled:opacity-75 sm:min-h-[44px] sm:w-auto sm:px-5 sm:text-xs sm:tracking-[0.12em] whitespace-nowrap shrink-0"
           >
-            <span>{isDiving ? 'Opening Atelier Box' : 'Open Atelier Box & Enter Proposal'}</span>
-            <ArrowRight className="h-4 w-4" />
+            <span>
+              {isDiving ? 'Opening Boutique Doors' : 'Open Boutique Doors & Enter'}
+            </span>
+            <ArrowRight className="h-4 w-4 shrink-0" />
           </button>
         </div>
-        <p className="mt-2 text-[11px] tracking-wide text-[#E5C6A0]/75">
-          Tap the couture box or press Enter to begin · Esc to skip
+        <p className="mt-1.5 text-center text-[10px] tracking-wide text-[#E5C6A0]/75 sm:mt-2 sm:text-[11px]">
+          Tap the boutique doors or press Enter · Esc to skip
         </p>
       </div>
 

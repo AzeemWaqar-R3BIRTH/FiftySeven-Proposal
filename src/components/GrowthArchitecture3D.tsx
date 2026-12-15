@@ -1,530 +1,139 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react';
-import * as THREE from 'three';
-import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { RotateCcw, Volume2, VolumeX, Layers } from 'lucide-react';
+import React, { useMemo, useState } from 'react';
+import {
+  RotateCcw,
+  Volume2,
+  VolumeX,
+  Layers,
+  ChevronLeft,
+  ChevronRight,
+  Film,
+  Store,
+  Compass,
+  Filter,
+  MessageCircle,
+  Crown,
+  Shirt,
+  BarChart3,
+} from 'lucide-react';
 import { GROWTH_SERVICES, GrowthServiceNode } from '../data/proposalData';
 import { audioEngine } from '../utils/audioEngine';
 import {
   STAGE_FILTER_PRESETS,
   StageFilterPreset,
-  computeNodeWorldPosition,
+  compute2DConduitPath,
+  compute2DNodePosition,
   getUniqueConduitEdges,
   isNodeActiveInPreset,
 } from '../utils/orbitalGraph';
-import { buildCoutureAtelierVessel, detectSoftwareWebGL } from '../utils/threeHelpers';
 
 interface GrowthArchitecture3DProps {
   soundEnabled: boolean;
   onToggleSound: () => void;
 }
 
+const STATION_ICONS = [
+  Film,
+  Store,
+  Compass,
+  Filter,
+  MessageCircle,
+  Crown,
+  Shirt,
+  BarChart3,
+];
+
 export const GrowthArchitecture3D: React.FC<GrowthArchitecture3DProps> = ({
   soundEnabled,
   onToggleSound,
 }) => {
-  const mountRef = useRef<HTMLDivElement | null>(null);
   const [preset, setPreset] = useState<StageFilterPreset>('all');
   const [selectedId, setSelectedId] = useState<string>(GROWTH_SERVICES[0].id);
-  const [explodeLevel, setExplodeLevel] = useState<number>(0.25);
+  const [spreadLevel, setSpreadLevel] = useState<number>(0.35);
 
-  const presetRef = useRef<StageFilterPreset>(preset);
-  presetRef.current = preset;
-  const selectedIdRef = useRef<string>(selectedId);
-  selectedIdRef.current = selectedId;
-  const explodeRef = useRef<number>(explodeLevel);
-  explodeRef.current = explodeLevel;
-  const soundRef = useRef<boolean>(soundEnabled);
-  soundRef.current = soundEnabled;
-
-  // Imperative bridge refs to trigger scene transitions from React UI
-  const focusTriggerRef = useRef<((nodeId: string | null) => void) | null>(null);
-  const dirtyTriggerRef = useRef<(() => void) | null>(null);
-
-  const selectedService: GrowthServiceNode = useMemo(
-    () => GROWTH_SERVICES.find((s) => s.id === selectedId) ?? GROWTH_SERVICES[0],
+  const selectedIndex = useMemo(
+    () => Math.max(0, GROWTH_SERVICES.findIndex((s) => s.id === selectedId)),
     [selectedId],
   );
 
+  const selectedService: GrowthServiceNode = GROWTH_SERVICES[selectedIndex] ?? GROWTH_SERVICES[0];
+
   const selectService = (node: GrowthServiceNode) => {
     setSelectedId(node.id);
-    selectedIdRef.current = node.id;
     const idx = GROWTH_SERVICES.findIndex((s) => s.id === node.id);
-    if (soundRef.current && idx >= 0) {
+    if (soundEnabled && idx >= 0) {
       audioEngine.playServiceChord(idx);
     }
-    focusTriggerRef.current?.(node.id);
+  };
+
+  const stepSelection = (direction: -1 | 1) => {
+    const activeList = GROWTH_SERVICES.filter((s) => isNodeActiveInPreset(s, preset));
+    const list = activeList.length > 0 ? activeList : GROWTH_SERVICES;
+    const currentPos = list.findIndex((s) => s.id === selectedService.id);
+    const nextPos = (currentPos + direction + list.length) % list.length;
+    selectService(list[nextPos]);
   };
 
   const handlePresetChange = (nextPreset: StageFilterPreset) => {
     setPreset(nextPreset);
-    presetRef.current = nextPreset;
     const matching = GROWTH_SERVICES.find((s) => isNodeActiveInPreset(s, nextPreset));
     if (matching && !isNodeActiveInPreset(selectedService, nextPreset)) {
       setSelectedId(matching.id);
-      selectedIdRef.current = matching.id;
     }
-    if (soundRef.current) {
+    if (soundEnabled) {
       audioEngine.playUiSelectTick();
     }
-    dirtyTriggerRef.current?.();
   };
 
   const handleResetView = () => {
     setPreset('all');
-    presetRef.current = 'all';
-    setExplodeLevel(0.25);
-    explodeRef.current = 0.25;
-    if (soundRef.current) {
+    setSpreadLevel(0.35);
+    setSelectedId(GROWTH_SERVICES[0].id);
+    if (soundEnabled) {
       audioEngine.playUiSelectTick();
     }
-    focusTriggerRef.current?.(null);
   };
 
-  useEffect(() => {
-    dirtyTriggerRef.current?.();
-  }, [preset, selectedId, explodeLevel]);
-
-  useEffect(() => {
-    const container = mountRef.current;
-    if (!container) return;
-
-    const isSoftwareGl = detectSoftwareWebGL();
-    const width = container.clientWidth || 960;
-    const height = container.clientHeight || 540;
-
-    const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0x093b32);
-    scene.fog = new THREE.FogExp2(0x093b32, 0.032);
-
-    const camera = new THREE.PerspectiveCamera(42, width / Math.max(1, height), 0.1, 80);
-    const defaultCamPos = new THREE.Vector3(0, 4.6, 7.8);
-    const defaultTarget = new THREE.Vector3(0, 0.35, 0);
-    camera.position.copy(defaultCamPos);
-
-    const renderer = new THREE.WebGLRenderer({
-      antialias: !isSoftwareGl,
-      powerPreference: 'high-performance',
+  // Precompute 2D coordinates and curved silk-thread conduit arcs
+  const nodePositions = useMemo(() => {
+    const map = new Map<string, ReturnType<typeof compute2DNodePosition>>();
+    GROWTH_SERVICES.forEach((svc, idx) => {
+      map.set(svc.id, compute2DNodePosition(idx, GROWTH_SERVICES.length, spreadLevel));
     });
-    renderer.setSize(width, height);
-    renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio, 2));
-    renderer.outputColorSpace = THREE.SRGBColorSpace;
-    renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.1;
-    renderer.shadowMap.enabled = !isSoftwareGl;
-    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-    container.appendChild(renderer.domElement);
+    return map;
+  }, [spreadLevel]);
 
-    const pmrem = new THREE.PMREMGenerator(renderer);
-    const envTex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-    scene.environment = envTex;
-    pmrem.dispose();
+  const edges = useMemo(() => getUniqueConduitEdges(GROWTH_SERVICES), []);
 
-    const hemi = new THREE.HemisphereLight(0xd9e8e4, 0x2a1f16, 0.8);
-    scene.add(hemi);
+  const orbitRadiusSvg = 196 + spreadLevel * 26;
+  const outerOctagonRadius = orbitRadiusSvg + 34;
+  const octagonPoints = useMemo(() => {
+    return Array.from({ length: 8 }, (_, idx) => {
+      const a = -Math.PI / 2 + (idx / 8) * Math.PI * 2 + Math.PI / 8;
+      const x = (300 + Math.cos(a) * outerOctagonRadius).toFixed(1);
+      const y = (300 + Math.sin(a) * outerOctagonRadius).toFixed(1);
+      return `${x},${y}`;
+    }).join(' ');
+  }, [outerOctagonRadius]);
 
-    const keyLight = new THREE.DirectionalLight(0xfff1d6, 2.0);
-    keyLight.position.set(5, 8, 5);
-    keyLight.castShadow = !isSoftwareGl;
-    scene.add(keyLight);
-
-    const rimLight = new THREE.DirectionalLight(0xffca28, 1.1);
-    rimLight.position.set(-5, 4, -5);
-    scene.add(rimLight);
-
-    const controls = new OrbitControls(camera, renderer.domElement);
-    controls.enableDamping = !isSoftwareGl;
-    controls.dampingFactor = 0.07;
-    controls.minDistance = 4.2;
-    controls.maxDistance = 12.5;
-    controls.maxPolarAngle = Math.PI / 2 - 0.06;
-    controls.target.copy(defaultTarget);
-
-    // Build central open Couture Atelier Vessel
-    const maxAniso = renderer.capabilities.getMaxAnisotropy();
-    const vessel = buildCoutureAtelierVessel(maxAniso, !isSoftwareGl);
-    vessel.root.scale.setScalar(0.68);
-    vessel.claspPivot.rotation.x = 1.35;
-    vessel.lidPivot.rotation.x = -1.95;
-    vessel.interiorGlowLight.intensity = 3.2;
-    scene.add(vessel.root);
-
-    // Subtle orbital baseline ring
-    const orbitRingGeo = new THREE.TorusGeometry(3.25, 0.014, 8, 96);
-    const orbitRingMat = new THREE.MeshStandardMaterial({
-      color: 0xe5c6a0,
-      roughness: 0.45,
-      metalness: 0.65,
-      transparent: true,
-      opacity: 0.4,
-    });
-    const orbitRing = new THREE.Mesh(orbitRingGeo, orbitRingMat);
-    orbitRing.rotation.x = Math.PI / 2;
-    orbitRing.position.y = 0.25;
-    scene.add(orbitRing);
-
-    // Build 8 Orbital Service Stations
-    interface NodeVisual {
-      service: GrowthServiceNode;
-      group: THREE.Group;
-      beacon: THREE.Mesh;
-      ring: THREE.Mesh;
-      hitProxy: THREE.Mesh;
-      currentPos: THREE.Vector3;
-    }
-
-    const extraGeos: THREE.BufferGeometry[] = [orbitRingGeo];
-    const extraMats: THREE.Material[] = [orbitRingMat];
-    const extraTexs: THREE.Texture[] = [];
-
-    const podGeo = new THREE.CylinderGeometry(0.24, 0.3, 0.14, 24);
-    const beaconGeo = new THREE.OctahedronGeometry(0.2, 0);
-    const haloGeo = new THREE.TorusGeometry(0.32, 0.018, 8, 32);
-    const proxyGeo = new THREE.SphereGeometry(0.45, 10, 10);
-    const proxyMat = new THREE.MeshBasicMaterial({ visible: false });
-    extraGeos.push(podGeo, beaconGeo, haloGeo, proxyGeo);
-    extraMats.push(proxyMat);
-
-    const createBadgeSprite = (indexStr: string): THREE.Sprite => {
-      const c = document.createElement('canvas');
-      c.width = 96;
-      c.height = 96;
-      const ctx = c.getContext('2d')!;
-      ctx.fillStyle = '#093B32';
-      ctx.beginPath();
-      ctx.arc(48, 48, 38, 0, Math.PI * 2);
-      ctx.fill();
-      ctx.strokeStyle = '#FFCA28';
-      ctx.lineWidth = 4;
-      ctx.stroke();
-      ctx.fillStyle = '#FAF8F4';
-      ctx.font = 'bold 34px monospace';
-      ctx.textAlign = 'center';
-      ctx.textBaseline = 'middle';
-      ctx.fillText(indexStr, 48, 50);
-      const tex = new THREE.CanvasTexture(c);
-      tex.colorSpace = THREE.SRGBColorSpace;
-      extraTexs.push(tex);
-      const sm = new THREE.SpriteMaterial({ map: tex, transparent: true });
-      extraMats.push(sm);
-      const sp = new THREE.Sprite(sm);
-      sp.scale.set(0.42, 0.42, 1);
-      sp.position.y = 0.56;
-      return sp;
-    };
-
-    const nodeVisuals: NodeVisual[] = GROWTH_SERVICES.map((svc) => {
-      const group = new THREE.Group();
-      const [px, py, pz] = computeNodeWorldPosition(svc, explodeRef.current);
-      group.position.set(px, py, pz);
-
-      const podMat = new THREE.MeshStandardMaterial({
-        color: 0xe5c6a0,
-        roughness: 0.35,
-        metalness: 0.72,
-      });
-      const beaconMat = new THREE.MeshPhysicalMaterial({
-        color: 0xffca28,
-        emissive: 0xffca28,
-        emissiveIntensity: 0.25,
-        roughness: 0.18,
-        metalness: 0.5,
-        clearcoat: 0.8,
-      });
-      const haloMat = new THREE.MeshBasicMaterial({
-        color: 0xffca28,
-        transparent: true,
-        opacity: 0.45,
-      });
-      extraMats.push(podMat, beaconMat, haloMat);
-
-      const pod = new THREE.Mesh(podGeo, podMat);
-      const beacon = new THREE.Mesh(beaconGeo, beaconMat);
-      beacon.position.y = 0.24;
-      const ring = new THREE.Mesh(haloGeo, haloMat);
-      ring.rotation.x = Math.PI / 2;
-      ring.position.y = 0.08;
-
-      const hitProxy = new THREE.Mesh(proxyGeo, proxyMat);
-      hitProxy.position.y = 0.22;
-      hitProxy.userData.serviceId = svc.id;
-
-      const badge = createBadgeSprite(svc.index);
-      group.add(pod, beacon, ring, hitProxy, badge);
-      scene.add(group);
-
-      return {
-        service: svc,
-        group,
-        beacon,
-        ring,
-        hitProxy,
-        currentPos: new THREE.Vector3(px, py, pz),
-      };
-    });
-
-    // Conduit Arcs between connected services
-    const edges = getUniqueConduitEdges(GROWTH_SERVICES);
-    const conduitGroup = new THREE.Group();
-    scene.add(conduitGroup);
-
-    const conduitMeshes: { fromId: string; toId: string; mesh: THREE.Mesh; mat: THREE.MeshBasicMaterial }[] = [];
-    const buildConduits = () => {
-      conduitMeshes.forEach((c) => {
-        conduitGroup.remove(c.mesh);
-        c.mesh.geometry.dispose();
-        c.mat.dispose();
-      });
-      conduitMeshes.length = 0;
-
-      for (const edge of edges) {
-        const a = nodeVisuals.find((n) => n.service.id === edge.fromId);
-        const b = nodeVisuals.find((n) => n.service.id === edge.toId);
-        if (!a || !b) continue;
-        const mid = new THREE.Vector3()
-          .addVectors(a.currentPos, b.currentPos)
-          .multiplyScalar(0.5);
-        mid.y += 0.45;
-        const curve = new THREE.QuadraticBezierCurve3(a.currentPos.clone(), mid, b.currentPos.clone());
-        const tubeGeo = new THREE.TubeGeometry(curve, 18, 0.012, 6, false);
-        const tubeMat = new THREE.MeshBasicMaterial({
-          color: 0xffca28,
-          transparent: true,
-          opacity: 0.22,
-        });
-        const mesh = new THREE.Mesh(tubeGeo, tubeMat);
-        conduitGroup.add(mesh);
-        conduitMeshes.push({ fromId: edge.fromId, toId: edge.toId, mesh, mat: tubeMat });
-      }
-    };
-    buildConduits();
-
-    // Camera transition state (smooth exponential damping, cancelled on manual OrbitControls start)
-    let transitionActive = false;
-    const desiredCamPos = defaultCamPos.clone();
-    const desiredTarget = defaultTarget.clone();
-
-    focusTriggerRef.current = (nodeId: string | null) => {
-      if (!nodeId) {
-        desiredCamPos.copy(defaultCamPos);
-        desiredTarget.copy(defaultTarget);
-        transitionActive = true;
-        requestRender();
-        return;
-      }
-      const nv = nodeVisuals.find((n) => n.service.id === nodeId);
-      if (!nv) return;
-      const pos = nv.currentPos;
-      const radialDir = new THREE.Vector3(pos.x, 0, pos.z).normalize();
-      desiredTarget.set(pos.x * 0.45, pos.y + 0.1, pos.z * 0.45);
-      desiredCamPos
-        .copy(pos)
-        .addScaledVector(radialDir, 3.6)
-        .add(new THREE.Vector3(0, 2.2, 0));
-      transitionActive = true;
-      requestRender();
-    };
-
-    controls.addEventListener('start', () => {
-      transitionActive = false;
-    });
-
-    // Raycasting on click
-    const raycaster = new THREE.Raycaster();
-    const pointerNdc = new THREE.Vector2();
-    const clickables = nodeVisuals.map((nv) => nv.hitProxy);
-    let pointerDownPos = { x: 0, y: 0 };
-
-    const onPointerDown = (e: PointerEvent) => {
-      pointerDownPos = { x: e.clientX, y: e.clientY };
-    };
-
-    const onPointerUp = (e: PointerEvent) => {
-      const dist = Math.hypot(e.clientX - pointerDownPos.x, e.clientY - pointerDownPos.y);
-      if (dist > 7) return; // Ignore orbit drags
-      const rect = renderer.domElement.getBoundingClientRect();
-      pointerNdc.x = ((e.clientX - rect.left) / Math.max(1, rect.width)) * 2 - 1;
-      pointerNdc.y = -((e.clientY - rect.top) / Math.max(1, rect.height)) * 2 + 1;
-      raycaster.setFromCamera(pointerNdc, camera);
-      const hits = raycaster.intersectObjects(clickables, false);
-      if (hits.length > 0) {
-        const hitId = hits[0].object.userData.serviceId as string | undefined;
-        const found = GROWTH_SERVICES.find((s) => s.id === hitId);
-        if (found) {
-          selectService(found);
-        }
-      }
-    };
-
-    renderer.domElement.addEventListener('pointerdown', onPointerDown);
-    renderer.domElement.addEventListener('pointerup', onPointerUp);
-
-    // Coalesced on-demand rendering + software WebGL pacing
-    let disposed = false;
-    let frameId = 0;
-    let renderBusy = false;
-    let renderDirty = false;
-    let lastTime = performance.now();
-    let currentExplode = explodeRef.current;
-
-    const afterDraw = (cb: () => void) => {
-      const gl = renderer.getContext() as WebGL2RenderingContext;
-      const sync = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
-      gl.flush();
-      const poll = () => {
-        if (disposed) return;
-        const status = sync && gl.getSyncParameter(sync, gl.SYNC_STATUS);
-        if (status === gl.UNSIGNALED) {
-          frameId = window.setTimeout(poll, 5);
-        } else {
-          if (sync) gl.deleteSync(sync);
-          frameId = window.setTimeout(cb, 80);
-        }
-      };
-      frameId = window.setTimeout(poll, 5);
-    };
-
-    const requestRender = () => {
-      if (disposed) return;
-      if (renderBusy) {
-        renderDirty = true;
-        return;
-      }
-      renderBusy = true;
-      frameId = requestAnimationFrame(() => {
-        if (disposed) return;
-        renderDirty = false;
-        const now = performance.now();
-        const delta = Math.min(0.1, (now - lastTime) / 1000);
-        lastTime = now;
-
-        let needsMoreFrames = false;
-
-        // Smooth explode layer damping on central vessel & orbital ring
-        const targetExplode = explodeRef.current;
-        if (Math.abs(currentExplode - targetExplode) > 0.002) {
-          currentExplode = THREE.MathUtils.damp(currentExplode, targetExplode, 7, delta);
-          needsMoreFrames = true;
-        } else {
-          currentExplode = targetExplode;
-        }
-
-        vessel.lidPivot.position.y = 0.77 + currentExplode * 0.48;
-        vessel.chestGroup.position.y = currentExplode * 0.14;
-        vessel.mandalaDisc.position.y = 0.11 + currentExplode * 0.22;
-
-        nodeVisuals.forEach((nv) => {
-          const [tx, ty, tz] = computeNodeWorldPosition(nv.service, currentExplode);
-          nv.currentPos.set(tx, ty, tz);
-          nv.group.position.copy(nv.currentPos);
-
-          const isSelected = nv.service.id === selectedIdRef.current;
-          const isActive = isNodeActiveInPreset(nv.service, presetRef.current);
-
-          const beaconMat = nv.beacon.material as THREE.MeshPhysicalMaterial;
-          const ringMat = nv.ring.material as THREE.MeshBasicMaterial;
-          beaconMat.color.setHex(isSelected ? 0xffca28 : isActive ? 0xe5c6a0 : 0x355c54);
-          beaconMat.emissive.setHex(isSelected ? 0xffca28 : 0x000000);
-          beaconMat.emissiveIntensity = isSelected ? 0.95 : 0.15;
-          nv.beacon.scale.setScalar(isSelected ? 1.35 : isActive ? 1.0 : 0.78);
-          ringMat.opacity = isSelected ? 0.95 : isActive ? 0.45 : 0.12;
-        });
-
-        // Update conduit highlights
-        conduitMeshes.forEach((c) => {
-          const connectedToSelected =
-            c.fromId === selectedIdRef.current || c.toId === selectedIdRef.current;
-          c.mat.opacity = connectedToSelected ? 0.78 : 0.18;
-          c.mat.color.setHex(connectedToSelected ? 0xffca28 : 0xe5c6a0);
-        });
-
-        if (needsMoreFrames) {
-          buildConduits();
-        }
-
-        // Camera focus smooth damping
-        if (transitionActive) {
-          camera.position.x = THREE.MathUtils.damp(camera.position.x, desiredCamPos.x, 5.5, delta);
-          camera.position.y = THREE.MathUtils.damp(camera.position.y, desiredCamPos.y, 5.5, delta);
-          camera.position.z = THREE.MathUtils.damp(camera.position.z, desiredCamPos.z, 5.5, delta);
-          controls.target.x = THREE.MathUtils.damp(controls.target.x, desiredTarget.x, 5.5, delta);
-          controls.target.y = THREE.MathUtils.damp(controls.target.y, desiredTarget.y, 5.5, delta);
-          controls.target.z = THREE.MathUtils.damp(controls.target.z, desiredTarget.z, 5.5, delta);
-
-          if (
-            camera.position.distanceTo(desiredCamPos) < 0.04 &&
-            controls.target.distanceTo(desiredTarget) < 0.04
-          ) {
-            transitionActive = false;
-          } else {
-            needsMoreFrames = true;
-          }
-        }
-
-        controls.update();
-        renderer.render(scene, camera);
-
-        const done = () => {
-          renderBusy = false;
-          if (renderDirty || needsMoreFrames) {
-            requestRender();
-          }
-        };
-        if (isSoftwareGl) afterDraw(done);
-        else done();
-      });
-    };
-
-    dirtyTriggerRef.current = requestRender;
-    controls.addEventListener('change', requestRender);
-
-    const onResize = () => {
-      const w = container.clientWidth || 960;
-      const h = container.clientHeight || 540;
-      camera.aspect = w / Math.max(1, h);
-      camera.updateProjectionMatrix();
-      renderer.setSize(w, h);
-      requestRender();
-    };
-    window.addEventListener('resize', onResize);
-
-    if (!isSoftwareGl) {
-      renderer.compile(scene, camera);
-    }
-    requestRender();
-
-    return () => {
-      disposed = true;
-      cancelAnimationFrame(frameId);
-      clearTimeout(frameId);
-      window.removeEventListener('resize', onResize);
-      renderer.domElement.removeEventListener('pointerdown', onPointerDown);
-      renderer.domElement.removeEventListener('pointerup', onPointerUp);
-      controls.dispose();
-
-      vessel.disposables.geometries.forEach((g) => g.dispose());
-      vessel.disposables.materials.forEach((m) => m.dispose());
-      vessel.disposables.textures.forEach((t) => t.dispose());
-      extraGeos.forEach((g) => g.dispose());
-      extraMats.forEach((m) => m.dispose());
-      extraTexs.forEach((t) => t.dispose());
-      conduitMeshes.forEach((c) => {
-        c.mesh.geometry.dispose();
-        c.mat.dispose();
-      });
-      envTex.dispose();
-      renderer.dispose();
-      if (renderer.domElement.parentElement === container) {
-        container.removeChild(renderer.domElement);
-      }
-    };
-  }, []);
+  const innerOctagonPoints = useMemo(() => {
+    const r = 104 + spreadLevel * 8;
+    return Array.from({ length: 8 }, (_, idx) => {
+      const a = -Math.PI / 2 + (idx / 8) * Math.PI * 2 + Math.PI / 8;
+      const x = (300 + Math.cos(a) * r).toFixed(1);
+      const y = (300 + Math.sin(a) * r).toFixed(1);
+      return `${x},${y}`;
+    }).join(' ');
+  }, [spreadLevel]);
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-5 sm:space-y-6">
       {/* Stage Filter Presets */}
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#E5C6A0]/20 pb-4">
-        <div className="flex flex-wrap items-center gap-2" role="tablist" aria-label="Growth system filter presets">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#E5C6A0]/20 pb-4 sm:gap-4">
+        <div
+          className="flex flex-wrap items-center gap-1.5 sm:gap-2"
+          role="tablist"
+          aria-label="Couture growth blueprint filter presets"
+        >
           {STAGE_FILTER_PRESETS.map((item) => {
             const active = preset === item.id;
             return (
@@ -534,7 +143,7 @@ export const GrowthArchitecture3D: React.FC<GrowthArchitecture3DProps> = ({
                 role="tab"
                 aria-selected={active}
                 onClick={() => handlePresetChange(item.id)}
-                className={`min-h-[40px] px-4 py-2 text-xs font-semibold uppercase tracking-[0.12em] transition-colors whitespace-nowrap shrink-0 ${
+                className={`min-h-[40px] touch-manipulation px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.11em] transition-colors sm:px-4 sm:py-2 sm:text-xs sm:tracking-[0.12em] whitespace-nowrap shrink-0 ${
                   active
                     ? 'bg-[#FFCA28] text-[#093B32]'
                     : 'border border-[#E5C6A0]/30 text-[#E5C6A0] hover:border-[#FAF8F4] hover:text-[#FAF8F4]'
@@ -547,42 +156,271 @@ export const GrowthArchitecture3D: React.FC<GrowthArchitecture3DProps> = ({
         </div>
 
         <div className="flex items-center gap-3">
-          <span className="font-mono-tabular text-xs text-[#E5C6A0]">
-            Click any orbital station to inspect
+          <span className="font-mono-tabular text-[11px] text-[#E5C6A0] sm:text-xs">
+            Tap any station on the 2D blueprint to inspect
           </span>
         </div>
       </div>
 
-      {/* Main 3D Stage + Inspector Split */}
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-stretch">
-        {/* 3D Canvas Container + Bottom Control Bar */}
-        <div className="flex flex-col border border-[#E5C6A0]/25 bg-[#072E27] lg:col-span-7">
-          <div className="relative h-[380px] w-full sm:h-[460px]" data-testid="chapter04-canvas-stage">
-            <div ref={mountRef} className="h-full w-full" />
+      {/* Main 2D Couture Architectural Blueprint + Inspector Split */}
+      <div className="grid grid-cols-1 gap-5 sm:gap-6 lg:grid-cols-12 lg:items-stretch">
+        {/* Interactive 2D Couture Blueprint Panel */}
+        <div className="flex min-w-0 flex-col border border-[#E5C6A0]/25 bg-[#072E27] lg:col-span-7">
+          {/* Active Station Main Heading Display directly inside the interactive stage */}
+          <div
+            data-testid="active-station-banner"
+            className="flex items-center justify-between gap-3 border-b border-[#E5C6A0]/20 bg-[#062620] px-4 py-3.5 sm:px-5 sm:py-4"
+          >
+            <div className="min-w-0">
+              <p className="font-mono-tabular text-[11px] uppercase tracking-[0.16em] text-[#FFCA28]">
+                Station {selectedService.index} · {selectedService.classification}
+              </p>
+              <h3
+                data-testid="interactive-main-heading"
+                className="font-display mt-1 text-lg leading-snug font-semibold text-[#FAF8F4] sm:text-2xl"
+              >
+                {selectedService.title}
+              </h3>
+            </div>
+
+            <div className="flex shrink-0 items-center gap-1.5">
+              <button
+                type="button"
+                onClick={() => stepSelection(-1)}
+                aria-label="Previous growth station"
+                className="inline-flex h-11 w-11 touch-manipulation items-center justify-center border border-[#E5C6A0]/30 bg-[#072E27] text-[#FAF8F4] transition-colors hover:border-[#FFCA28] hover:text-[#FFCA28] active:scale-95"
+              >
+                <ChevronLeft className="h-4 w-4" />
+              </button>
+              <button
+                type="button"
+                onClick={() => stepSelection(1)}
+                aria-label="Next growth station"
+                className="inline-flex h-11 w-11 touch-manipulation items-center justify-center border border-[#E5C6A0]/30 bg-[#072E27] text-[#FAF8F4] transition-colors hover:border-[#FFCA28] hover:text-[#FFCA28] active:scale-95"
+              >
+                <ChevronRight className="h-4 w-4" />
+              </button>
+            </div>
           </div>
 
-          {/* Solid Bottom Control Dock (Zero backdrop-blur over WebGL) */}
-          <div className="flex flex-wrap items-center justify-between gap-4 border-t border-[#E5C6A0]/20 bg-[#062620] px-4 py-3">
-            <label className="flex min-w-[200px] flex-1 items-center gap-3 text-xs text-[#E5C6A0]">
+          {/* 2D Vector Rosette & Interactive Touch Node Stage */}
+          <div
+            data-testid="chapter04-blueprint-stage"
+            className="relative flex flex-1 items-center justify-center overflow-hidden px-3 py-5 sm:px-6 sm:py-6"
+          >
+            <div className="relative aspect-square w-full max-w-[440px] sm:max-w-[500px]">
+              {/* Crisp 2D Architectural Couture Vector Backdrop */}
+              <svg
+                viewBox="0 0 600 600"
+                className="pointer-events-none absolute inset-0 h-full w-full"
+                aria-hidden="true"
+              >
+                <defs>
+                  <radialGradient id="atelierGlow" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stopColor="#FFCA28" stopOpacity="0.18" />
+                    <stop offset="55%" stopColor="#0E4B40" stopOpacity="0.12" />
+                    <stop offset="100%" stopColor="#072E27" stopOpacity="0" />
+                  </radialGradient>
+                </defs>
+
+                {/* Subtle central luminance */}
+                <circle cx="300" cy="300" r="265" fill="url(#atelierGlow)" />
+
+                {/* Fine architectural crosshair & tailoring seam guidelines */}
+                <line x1="300" y1="24" x2="300" y2="576" stroke="#E5C6A0" strokeOpacity="0.1" strokeWidth="1" />
+                <line x1="24" y1="300" x2="576" y2="300" stroke="#E5C6A0" strokeOpacity="0.1" strokeWidth="1" />
+                <line x1="95" y1="95" x2="505" y2="505" stroke="#E5C6A0" strokeOpacity="0.08" strokeWidth="1" />
+                <line x1="505" y1="95" x2="95" y2="505" stroke="#E5C6A0" strokeOpacity="0.08" strokeWidth="1" />
+
+                {/* Outer Architectural Couture Octagon Frame */}
+                <polygon
+                  points={octagonPoints}
+                  fill="none"
+                  stroke="#E5C6A0"
+                  strokeOpacity="0.22"
+                  strokeWidth="1.25"
+                />
+
+                {/* Orbital Runway Track Ring */}
+                <circle
+                  cx="300"
+                  cy="300"
+                  r={orbitRadiusSvg}
+                  fill="none"
+                  stroke="#E5C6A0"
+                  strokeOpacity="0.34"
+                  strokeWidth="1.5"
+                  strokeDasharray="4 6"
+                />
+
+                {/* Curved Silk Thread Conduit Arcs Connecting Linked Services (Behind Center Medallion) */}
+                {edges.map((edge) => {
+                  const fromPt = nodePositions.get(edge.fromId);
+                  const toPt = nodePositions.get(edge.toId);
+                  if (!fromPt || !toPt) return null;
+
+                  const isConnectedToSelected =
+                    edge.fromId === selectedService.id || edge.toId === selectedService.id;
+                  const fromSvc = GROWTH_SERVICES.find((s) => s.id === edge.fromId);
+                  const toSvc = GROWTH_SERVICES.find((s) => s.id === edge.toId);
+                  const bothActive =
+                    !!fromSvc &&
+                    !!toSvc &&
+                    isNodeActiveInPreset(fromSvc, preset) &&
+                    isNodeActiveInPreset(toSvc, preset);
+
+                  return (
+                    <path
+                      key={`${edge.fromId}-${edge.toId}`}
+                      d={compute2DConduitPath(fromPt, toPt)}
+                      fill="none"
+                      stroke={isConnectedToSelected ? '#FFCA28' : '#E5C6A0'}
+                      strokeOpacity={isConnectedToSelected ? 0.9 : bothActive ? 0.24 : 0.08}
+                      strokeWidth={isConnectedToSelected ? 2.25 : 1.15}
+                      strokeLinecap="round"
+                    />
+                  );
+                })}
+
+                {/* Active Radial Anchor Beam from Center 57 Hub to Selected Node */}
+                {(() => {
+                  const activePt = nodePositions.get(selectedService.id);
+                  if (!activePt) return null;
+                  return (
+                    <line
+                      x1="300"
+                      y1="300"
+                      x2={activePt.x}
+                      y2={activePt.y}
+                      stroke="#FFCA28"
+                      strokeOpacity="0.55"
+                      strokeWidth="1.5"
+                      strokeDasharray="3 4"
+                    />
+                  );
+                })()}
+
+                {/* Inner Atelier Medallion Octagon + Ring (Sits cleanly above conduit threads) */}
+                <polygon
+                  points={innerOctagonPoints}
+                  fill="#062620"
+                  fillOpacity="0.97"
+                  stroke="#FFCA28"
+                  strokeOpacity="0.5"
+                  strokeWidth="1.5"
+                />
+                <circle
+                  cx="300"
+                  cy="300"
+                  r={88 + spreadLevel * 6}
+                  fill="none"
+                  stroke="#E5C6A0"
+                  strokeOpacity="0.25"
+                  strokeWidth="1"
+                />
+
+                {/* Subtle 2D Haute Couture Silhouette Emblem behind Center 57 Medallion */}
+                <g opacity="0.22" stroke="#FFCA28" fill="none" strokeWidth="1.4">
+                  <path d="M300 232 C292 246 286 258 289 272 C292 282 288 292 276 312 C266 328 260 348 258 364 L342 364 C340 348 334 328 324 312 C312 292 308 282 311 272 C314 258 308 246 300 232 Z" />
+                  <line x1="286" y1="286" x2="314" y2="286" />
+                </g>
+              </svg>
+
+              {/* Center Couture Hub Display (Shows 57 Crest + Active Station Heading Summary) */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute top-1/2 left-1/2 flex h-[31%] w-[31%] -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center px-2 text-center"
+              >
+                <span className="font-mono-tabular text-[10px] font-semibold tracking-[0.18em] text-[#FFCA28] uppercase sm:text-[11px]">
+                  FIFTY SEVEN
+                </span>
+                <span className="font-display mt-0.5 text-2xl leading-none font-semibold text-[#FAF8F4] sm:text-3xl">
+                  {selectedService.index}
+                </span>
+                <span className="mt-1 line-clamp-2 max-w-[110px] text-[10px] leading-tight font-medium text-[#E5C6A0] sm:max-w-[130px] sm:text-xs">
+                  {selectedService.shortLabel}
+                </span>
+              </div>
+
+              {/* 8 Native Interactive HTML Touch Buttons around the 2D Couture Shape */}
+              {GROWTH_SERVICES.map((svc, idx) => {
+                const pos = nodePositions.get(svc.id);
+                if (!pos) return null;
+                const Icon = STATION_ICONS[idx % STATION_ICONS.length];
+                const isSelected = svc.id === selectedService.id;
+                const isActive = isNodeActiveInPreset(svc, preset);
+                const isLinked = selectedService.connectedTo.includes(svc.id);
+
+                return (
+                  <button
+                    key={svc.id}
+                    type="button"
+                    data-testid={`blueprint-node-${svc.index}`}
+                    aria-pressed={isSelected}
+                    aria-label={`Station ${svc.index}: ${svc.title}`}
+                    onClick={() => selectService(svc)}
+                    style={{
+                      left: `${pos.leftPct}%`,
+                      top: `${pos.topPct}%`,
+                    }}
+                    className={`group absolute flex -translate-x-1/2 -translate-y-1/2 flex-col items-center justify-center touch-manipulation select-none transition-transform duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#FFCA28] active:scale-95 ${
+                      isSelected ? 'z-20 scale-105' : isActive ? 'z-10 hover:scale-105' : 'z-0 opacity-45 hover:opacity-80'
+                    }`}
+                  >
+                    <span
+                      className={`flex h-12 w-12 flex-col items-center justify-center border transition-colors sm:h-14 sm:w-14 ${
+                        isSelected
+                          ? 'border-[#FFCA28] bg-[#FFCA28] text-[#093B32] shadow-[0_0_0_4px_rgba(255,202,40,0.22)]'
+                          : isLinked
+                          ? 'border-[#FFCA28]/75 bg-[#0A3F35] text-[#FAF8F4] group-hover:border-[#FFCA28]'
+                          : 'border-[#E5C6A0]/40 bg-[#062620] text-[#E5C6A0] group-hover:border-[#FFCA28] group-hover:text-[#FAF8F4]'
+                      }`}
+                    >
+                      <Icon className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
+                      <span className="font-mono-tabular mt-0.5 text-[10px] leading-none font-bold sm:text-[11px]">
+                        {svc.index}
+                      </span>
+                    </span>
+
+                    <span
+                      className={`mt-1 hidden max-w-[124px] whitespace-nowrap bg-[#062620]/95 px-1.5 py-0.5 text-[10px] font-medium tracking-wide sm:block ${
+                        isSelected
+                          ? 'text-[#FFCA28]'
+                          : isLinked
+                          ? 'text-[#FAF8F4]'
+                          : 'text-[#E5C6A0]/85'
+                      }`}
+                    >
+                      {svc.shortLabel}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {/* Solid Bottom Control Dock */}
+          <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#E5C6A0]/20 bg-[#062620] px-3.5 py-3 sm:gap-4 sm:px-4">
+            <label className="flex min-w-[160px] flex-1 items-center gap-2.5 text-xs text-[#E5C6A0] sm:min-w-[200px] sm:gap-3">
               <Layers className="h-4 w-4 shrink-0 text-[#FFCA28]" />
-              <span className="whitespace-nowrap">Layer Explode</span>
+              <span className="whitespace-nowrap">Blueprint Spread</span>
               <input
                 type="range"
                 min={0}
                 max={1}
                 step={0.05}
-                value={explodeLevel}
-                onChange={(e) => setExplodeLevel(Number(e.target.value))}
-                aria-label="Layer explode separation"
+                value={spreadLevel}
+                onChange={(e) => setSpreadLevel(Number(e.target.value))}
+                aria-label="Blueprint ring spread"
                 className="h-1.5 w-full accent-[#FFCA28]"
               />
             </label>
 
-            <div className="flex items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2">
               <button
                 type="button"
                 onClick={handleResetView}
-                className="inline-flex min-h-[38px] items-center gap-1.5 border border-[#E5C6A0]/30 px-3 py-1.5 text-xs font-medium text-[#FAF8F4] transition-colors hover:border-[#FFCA28] hover:text-[#FFCA28] whitespace-nowrap shrink-0"
+                className="inline-flex min-h-[40px] touch-manipulation items-center gap-1.5 border border-[#E5C6A0]/30 px-2.5 py-1.5 text-xs font-medium text-[#FAF8F4] transition-colors hover:border-[#FFCA28] hover:text-[#FFCA28] sm:px-3 whitespace-nowrap shrink-0"
               >
                 <RotateCcw className="h-3.5 w-3.5" />
                 <span>Reset View</span>
@@ -592,7 +430,7 @@ export const GrowthArchitecture3D: React.FC<GrowthArchitecture3DProps> = ({
                 type="button"
                 onClick={onToggleSound}
                 aria-label={soundEnabled ? 'Mute interactive audio' : 'Enable interactive audio'}
-                className="inline-flex min-h-[38px] items-center gap-1.5 border border-[#E5C6A0]/30 px-3 py-1.5 text-xs font-medium text-[#FAF8F4] transition-colors hover:border-[#FFCA28] hover:text-[#FFCA28] whitespace-nowrap shrink-0"
+                className="inline-flex min-h-[40px] touch-manipulation items-center gap-1.5 border border-[#E5C6A0]/30 px-2.5 py-1.5 text-xs font-medium text-[#FAF8F4] transition-colors hover:border-[#FFCA28] hover:text-[#FFCA28] sm:px-3 whitespace-nowrap shrink-0"
               >
                 {soundEnabled ? (
                   <Volume2 className="h-3.5 w-3.5 text-[#FFCA28]" />
@@ -606,9 +444,9 @@ export const GrowthArchitecture3D: React.FC<GrowthArchitecture3DProps> = ({
         </div>
 
         {/* Structured Service Inspector Panel (Zero Prices in Chapter 04) */}
-        <div className="flex flex-col justify-between border border-[#E5C6A0]/25 bg-[#072E27] p-6 lg:col-span-5">
+        <div className="flex min-w-0 flex-col justify-between border border-[#E5C6A0]/25 bg-[#072E27] p-4 sm:p-6 lg:col-span-5">
           <div>
-            {/* Quick Station Selector Strip */}
+            {/* Quick Station Selector Strip (44px+ Mobile Touch Targets) */}
             <div className="mb-5 grid grid-cols-4 gap-1.5 sm:grid-cols-8 lg:grid-cols-4">
               {GROWTH_SERVICES.map((svc) => {
                 const isSelected = svc.id === selectedService.id;
@@ -618,7 +456,7 @@ export const GrowthArchitecture3D: React.FC<GrowthArchitecture3DProps> = ({
                     key={svc.id}
                     type="button"
                     onClick={() => selectService(svc)}
-                    className={`min-h-[38px] px-2 py-1.5 font-mono-tabular text-xs font-medium transition-colors whitespace-nowrap ${
+                    className={`min-h-[44px] touch-manipulation px-2 py-1.5 font-mono-tabular text-xs font-medium transition-colors whitespace-nowrap ${
                       isSelected
                         ? 'bg-[#FFCA28] text-[#093B32]'
                         : isInPreset
@@ -635,11 +473,11 @@ export const GrowthArchitecture3D: React.FC<GrowthArchitecture3DProps> = ({
             <p className="font-mono-tabular text-xs uppercase tracking-[0.16em] text-[#FFCA28]">
               Station {selectedService.index} · {selectedService.classification}
             </p>
-            <h3 className="font-display mt-2 text-2xl leading-snug text-[#FAF8F4]">
+            <h3 className="font-display mt-2 text-xl leading-snug text-[#FAF8F4] sm:text-2xl">
               {selectedService.title}
             </h3>
 
-            <dl className="mt-6 space-y-5 border-t border-[#E5C6A0]/20 pt-5 text-sm">
+            <dl className="mt-5 space-y-4 border-t border-[#E5C6A0]/20 pt-5 text-sm sm:mt-6 sm:space-y-5">
               <div>
                 <dt className="font-mono-tabular text-[11px] uppercase tracking-[0.16em] text-[#E5C6A0]">
                   Problem Solved
@@ -667,14 +505,27 @@ export const GrowthArchitecture3D: React.FC<GrowthArchitecture3DProps> = ({
             </dl>
           </div>
 
-          <div className="mt-6 border-t border-[#E5C6A0]/20 pt-4 text-xs text-[#E5C6A0]">
-            <span>Connected Stations: </span>
-            <span className="font-mono-tabular text-[#FAF8F4]">
-              {selectedService.connectedTo
-                .map((id) => GROWTH_SERVICES.find((s) => s.id === id)?.shortLabel)
-                .filter(Boolean)
-                .join(' · ')}
-            </span>
+          <div className="mt-6 border-t border-[#E5C6A0]/20 pt-4">
+            <p className="font-mono-tabular text-[11px] uppercase tracking-[0.14em] text-[#E5C6A0]">
+              Connected Stations
+            </p>
+            <div className="mt-2 flex flex-wrap gap-2">
+              {selectedService.connectedTo.map((id) => {
+                const target = GROWTH_SERVICES.find((s) => s.id === id);
+                if (!target) return null;
+                return (
+                  <button
+                    key={target.id}
+                    type="button"
+                    onClick={() => selectService(target)}
+                    className="inline-flex min-h-[38px] touch-manipulation items-center gap-1.5 border border-[#E5C6A0]/30 bg-[#062620] px-3 py-1.5 text-xs font-medium text-[#FAF8F4] transition-colors hover:border-[#FFCA28] hover:text-[#FFCA28]"
+                  >
+                    <span className="font-mono-tabular text-[#FFCA28]">{target.index}</span>
+                    <span>{target.shortLabel}</span>
+                  </button>
+                );
+              })}
+            </div>
           </div>
         </div>
       </div>

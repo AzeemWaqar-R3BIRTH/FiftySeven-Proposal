@@ -8,6 +8,8 @@ import {
   resolveLogoSurfaceFromStack,
 } from './cursorTheme';
 import {
+  compute2DConduitPath,
+  compute2DNodePosition,
   computeNodeWorldPosition,
   filterServiceNodes,
   getUniqueConduitEdges,
@@ -74,4 +76,22 @@ test('Chapter 04 orbital graph presets and conduit edges work deterministically'
     'Explode slider should expand orbital radius outward',
   );
   assert.ok(exploded[1] > collapsed[1], 'Explode slider should elevate station layer');
+});
+
+test('2D couture blueprint positions stay inside safe mobile bounds with zero overlap', () => {
+  for (const spread of [0, 0.25, 1]) {
+    const pts = Array.from({ length: 8 }, (_, idx) => compute2DNodePosition(idx, 8, spread));
+    for (const p of pts) {
+      assert.ok(p.leftPct >= 10 && p.leftPct <= 90, `leftPct out of safe bounds: ${p.leftPct}`);
+      assert.ok(p.topPct >= 10 && p.topPct <= 90, `topPct out of safe bounds: ${p.topPct}`);
+    }
+    for (let i = 0; i < pts.length; i++) {
+      for (let j = i + 1; j < pts.length; j++) {
+        const dist = Math.hypot(pts[i].x - pts[j].x, pts[i].y - pts[j].y);
+        assert.ok(dist >= 140, `Nodes ${i} and ${j} too close for touch targets: ${dist}`);
+      }
+    }
+    const path = compute2DConduitPath(pts[0], pts[3]);
+    assert.ok(path.startsWith('M ') && path.includes(' Q '), 'Expected valid SVG quadratic path');
+  }
 });
