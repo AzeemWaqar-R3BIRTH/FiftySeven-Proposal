@@ -4,6 +4,7 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { Volume2, VolumeX, ArrowRight, SkipForward } from 'lucide-react';
 import { CLIENT_PROFILE } from '../data/proposalData';
 import { audioEngine } from '../utils/audioEngine';
+import { RexMediaLogo } from './RexMediaLogo';
 import { DIVE_DURATION_SEC, evaluateDivePose } from '../utils/divePose';
 import {
   buildCoutureAtelierVessel,
@@ -341,10 +342,9 @@ export const EntrancePortal3D: React.FC<EntrancePortal3DProps> = ({
       {/* Top Editorial Identity & Sound / Skip Controls */}
       <div className="pointer-events-none absolute inset-x-0 top-0 z-10 flex items-start justify-between gap-4 px-5 pt-5 sm:px-8 sm:pt-7">
         <div className="pointer-events-auto flex items-center gap-3">
-          <img
-            src="./assets/brand/rex-media-logo-light.png"
-            alt="Rex Media"
-            className="h-7 w-auto object-contain sm:h-8"
+          <RexMediaLogo
+            initialSurface="dark"
+            className="h-7 w-auto sm:h-9"
           />
           <span className="h-5 w-px bg-[#E5C6A0]/30" aria-hidden="true" />
           <span className="font-display text-sm tracking-wide text-[#E5C6A0] sm:text-base whitespace-nowrap">

@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { CLIENT_PROFILE } from '../data/proposalData';
+import { RexMediaLogo } from './RexMediaLogo';
 
 interface PreloaderProps {
   onComplete: () => void;
@@ -32,10 +33,9 @@ export const Preloader: React.FC<PreloaderProps> = ({ onComplete }) => {
       }`}
     >
       <div className="flex w-full max-w-sm flex-col items-center text-center">
-        <img
-          src="./assets/brand/rex-media-logo-light.png"
-          alt="Rex Media"
-          className="h-10 w-auto object-contain sm:h-12"
+        <RexMediaLogo
+          initialSurface="dark"
+          className="h-11 w-auto sm:h-14"
         />
         <p className="mt-5 font-mono-tabular text-xs uppercase tracking-[0.2em] text-[#E5C6A0]">
           {CLIENT_PROFILE.brandName} · Commercial Growth Proposal

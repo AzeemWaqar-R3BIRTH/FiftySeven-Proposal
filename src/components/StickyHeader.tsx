@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { FileDown, Menu, X } from 'lucide-react';
 import { CHAPTERS, CLIENT_PROFILE } from '../data/proposalData';
+import { RexMediaLogo } from './RexMediaLogo';
 
 interface StickyHeaderProps {
   onDownloadPdf: () => void;
@@ -33,10 +34,9 @@ export const StickyHeader: React.FC<StickyHeaderProps> = ({
           className="flex items-center gap-1.5 whitespace-nowrap shrink-0 sm:gap-3"
           aria-label="Rex Media and fifty seven proposal top"
         >
-          <img
-            src="./assets/brand/rex-media-logo-dark.png"
-            alt="Rex Media"
-            className="h-4 w-auto object-contain sm:h-7"
+          <RexMediaLogo
+            initialSurface="light"
+            className="h-5 w-auto sm:h-7"
           />
           <span className="h-3.5 w-px bg-[#093B32]/20 sm:h-5" aria-hidden="true" />
           <span className="font-display text-[11px] font-semibold tracking-wide text-[#093B32] sm:text-base">

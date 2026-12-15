@@ -34,6 +34,7 @@ import {
   formatAed,
 } from '../data/proposalData';
 import { GrowthArchitecture3D } from './GrowthArchitecture3D';
+import { RexMediaLogo } from './RexMediaLogo';
 
 interface ProposalChaptersProps {
   soundEnabled: boolean;
@@ -748,10 +749,9 @@ export const ProposalChapters: React.FC<ProposalChaptersProps> = ({
       >
         <div className="mx-auto flex max-w-[1200px] flex-col justify-between gap-8 md:flex-row md:items-center">
           <div>
-            <img
-              src="./assets/brand/rex-media-logo-light.png"
-              alt="Rex Media"
-              className="h-8 w-auto object-contain"
+            <RexMediaLogo
+              initialSurface="dark"
+              className="h-8 w-auto sm:h-9"
             />
             <p className="mt-3 text-sm text-[#E5C6A0]">
               Prepared exclusively for {CLIENT_PROFILE.brandName} · {CLIENT_PROFILE.subdomain}

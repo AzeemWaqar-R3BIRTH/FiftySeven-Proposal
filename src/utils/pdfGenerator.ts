@@ -72,7 +72,7 @@ export function buildProposalPdfDocument(): GeneratedPdfResult {
   const drawLightPageChrome = (pageLabel: string) => {
     doc.setFillColor(...IVORY);
     doc.rect(0, 0, pageWidth, pageHeight, 'F');
-    doc.addImage(REX_MEDIA_LOGO_DARK_PNG, 'PNG', margin, 10, 34, 7.4);
+    doc.addImage(REX_MEDIA_LOGO_DARK_PNG, 'PNG', margin, 9.2, 29, 9.1);
 
     doc.setFont('helvetica', 'normal');
     doc.setFontSize(8.5);
@@ -130,7 +130,7 @@ export function buildProposalPdfDocument(): GeneratedPdfResult {
   doc.setLineWidth(0.45);
   doc.rect(11, 11, pageWidth - 22, pageHeight - 22);
 
-  doc.addImage(REX_MEDIA_LOGO_LIGHT_PNG, 'PNG', margin, 20, 48, 10.5);
+  doc.addImage(REX_MEDIA_LOGO_LIGHT_PNG, 'PNG', margin, 19, 44, 13.8);
 
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(9.5);

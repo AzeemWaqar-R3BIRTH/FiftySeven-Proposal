@@ -58,3 +58,22 @@ export function resolveCursorThemeFromStack(stack: StackElementSample[]): Cursor
   }
   return 'light';
 }
+
+export type LogoInkColor = '#FAF8F4' | '#093B32';
+
+/**
+ * Returns the accessible high-contrast Rex Media logo fill color for a surface theme:
+ * - 'dark' background -> '#FAF8F4' (warm ivory)
+ * - 'light' background -> '#093B32' (deep forest)
+ */
+export function resolveLogoInkForSurface(surface: CursorTheme): LogoInkColor {
+  return surface === 'dark' ? '#FAF8F4' : '#093B32';
+}
+
+/**
+ * Resolves the underlying surface brightness behind the adaptive logo from sampled DOM layers.
+ */
+export function resolveLogoSurfaceFromStack(stack: StackElementSample[]): CursorTheme {
+  return resolveCursorThemeFromStack(stack);
+}
+
