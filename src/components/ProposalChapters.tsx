@@ -24,6 +24,7 @@ import {
   COMPETITORS,
   GROWTH_SERVICES,
   IMMEDIATE_GAINS,
+  NICHE_FOLLOWER_BENCHMARKS,
   OPTIONAL_ADDONS,
   PAID_ASSETS_STRENGTHS,
   PERFORMANCE_FUNNEL,
@@ -212,9 +213,44 @@ export const ProposalChapters: React.FC<ProposalChaptersProps> = ({
           <h2 className="font-display mt-3 max-w-3xl text-3xl font-semibold text-[#093B32] sm:text-4xl">
             {CHAPTERS[1].title}
           </h2>
-          <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#093B32]/80">
-            fifty seven already owns the hardest asset in luxury fashion: authentic craft and organic social proof. Fixing five structural bottlenecks unlocks revenue you have already earned.
+          <p className="mt-4 max-w-3xl text-base leading-relaxed text-[#093B32]/80">
+            Active since 2018, fifty seven already owns authentic couture craft. Yet with no live website, no landing pages, no conversion funnel, and no paid ads, follower growth stalled at 15.7K in a niche built for 100K+ scale. Fixing these five bottlenecks lets Rex Media take full charge across content, website, funnels, and ads.
           </p>
+
+          {/* 2018 Origin vs. Niche Follower Trajectory Benchmark Strip */}
+          <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {NICHE_FOLLOWER_BENCHMARKS.map((bm, idx) => {
+              const isCurrentGap = idx === 0;
+              return (
+                <div
+                  key={bm.index}
+                  className={`border p-5 ${
+                    isCurrentGap
+                      ? 'border-[#9A3412]/30 bg-[#FBF6F1]'
+                      : 'band-border bg-[#FAF8F4]'
+                  }`}
+                >
+                  <p
+                    className={`font-mono-tabular text-[11px] font-semibold uppercase tracking-[0.14em] ${
+                      isCurrentGap ? 'text-[#9A3412]' : 'text-[#7A522C]'
+                    }`}
+                  >
+                    {bm.index}
+                  </p>
+                  <p
+                    className={`font-display mt-1.5 text-2xl font-semibold ${
+                      isCurrentGap ? 'text-[#9A3412]' : 'text-[#093B32]'
+                    }`}
+                  >
+                    {bm.title}
+                  </p>
+                  <p className="mt-2 text-xs leading-relaxed text-[#093B32]/80">
+                    {bm.detail}
+                  </p>
+                </div>
+              );
+            })}
+          </div>
 
           <div className="mt-10 grid grid-cols-1 gap-8 lg:grid-cols-2 lg:items-stretch">
             <div className="border band-border bg-[#FAF8F4] p-6 sm:p-8">

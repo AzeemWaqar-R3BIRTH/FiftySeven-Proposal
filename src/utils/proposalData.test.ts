@@ -15,6 +15,7 @@ import {
   COMPETITORS,
   GROWTH_SERVICES,
   IMMEDIATE_GAINS,
+  NICHE_FOLLOWER_BENCHMARKS,
   OPTIONAL_ADDONS,
   PAID_ASSETS_STRENGTHS,
   PERFORMANCE_FUNNEL,
@@ -83,7 +84,8 @@ test('strict zero-hyphen and zero-dash rule across all visible copy, meta tags, 
     assertNoHyphensOrDashes(card.impactLabel, `card[${card.index}].impactLabel`);
   }
 
-  for (const item of [...PAID_ASSETS_STRENGTHS, ...STRATEGIC_LEAKS_FIXED]) {
+  for (const item of [...PAID_ASSETS_STRENGTHS, ...STRATEGIC_LEAKS_FIXED, ...NICHE_FOLLOWER_BENCHMARKS]) {
+    assertNoHyphensOrDashes(item.index, `audit[${item.index}].index`);
     assertNoHyphensOrDashes(item.title, `audit[${item.index}].title`);
     assertNoHyphensOrDashes(item.detail, `audit[${item.index}].detail`);
   }
@@ -170,6 +172,7 @@ test('chapters 01 to 07 copy contains zero pricing figures', () => {
   const preChapter08Text = JSON.stringify({
     CHAPTER_01_HOOK,
     CHAPTER_01_SUBHOOK,
+    NICHE_FOLLOWER_BENCHMARKS,
     WAITING_COSTS,
     IMMEDIATE_GAINS,
     PAID_ASSETS_STRENGTHS,

@@ -13,6 +13,7 @@ import {
   COMPETITORS,
   GROWTH_SERVICES,
   IMMEDIATE_GAINS,
+  NICHE_FOLLOWER_BENCHMARKS,
   OPTIONAL_ADDONS,
   PAID_ASSETS_STRENGTHS,
   PERFORMANCE_FUNNEL,
@@ -220,7 +221,7 @@ export function buildProposalPdfDocument(): GeneratedPdfResult {
   doc.setFontSize(8.8);
   doc.setTextColor(...INK_MUTED);
   recordText(
-    `${CLIENT_PROFILE.instagramHandle} · 15.7K Followers · 134 Posts · ${CLIENT_PROFILE.cityAndDispatch}`,
+    `${CLIENT_PROFILE.instagramHandle} · Active Since 2018 · 15.7K Followers · 134 Posts · ${CLIENT_PROFILE.cityAndDispatch}`,
     margin + 4,
     y + 12.5,
   );
@@ -290,7 +291,35 @@ export function buildProposalPdfDocument(): GeneratedPdfResult {
   doc.setFontSize(18);
   doc.setTextColor(...FOREST);
   recordText(CHAPTERS[1].title, margin, y);
-  y += 8;
+  y += 7;
+
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(8.8);
+  doc.setTextColor(...BRONZE);
+  recordText('NICHE FOLLOWER & DIGITAL INFRASTRUCTURE BENCHMARK (2018 TO DATE)', margin, y);
+  y += 4;
+
+  const colGap = 2.5;
+  const colW = (contentWidth - colGap * 3) / 4;
+  NICHE_FOLLOWER_BENCHMARKS.forEach((bm, idx) => {
+    const bx = margin + idx * (colW + colGap);
+    const isGap = idx === 0;
+    doc.setFillColor(isGap ? 251 : 242, isGap ? 246 : 239, isGap ? 241 : 233);
+    doc.rect(bx, y, colW, 25, 'F');
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(7.4);
+    doc.setTextColor(...(isGap ? TERRACOTTA : BRONZE));
+    recordText(bm.index.toUpperCase(), bx + 2.5, y + 4.5);
+    doc.setFont('times', 'bold');
+    doc.setFontSize(10);
+    doc.setTextColor(...(isGap ? TERRACOTTA : FOREST));
+    recordText(bm.title, bx + 2.5, y + 10);
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(7.2);
+    doc.setTextColor(...INK_MUTED);
+    drawWrapped(bm.detail, bx + 2.5, y + 14.2, colW - 5, 3.2);
+  });
+  y += 30;
 
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(10);

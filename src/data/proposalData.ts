@@ -132,10 +132,10 @@ export const CLIENT_PROFILE: ClientProfile = {
   cityAndDispatch: 'Dubai & UAE Atelier Dispatch · Worldwide Shipping',
   operatingCadence: 'Daily Concierge Ordering · Seasonal Capsule Drops & Custom Sizing',
   verifiedAssets: [
-    '15.7K Followers & Meta Verified Presence (@byfiftyseven)',
-    '134 Curated Lookbook Posts & High Engagement Reels',
+    'Active Since 2018 · 15.7K Followers & Meta Verified Presence (@byfiftyseven)',
+    '134 Curated Posts & Reels (Untapped 50K Floor to 200K Niche Potential)',
     '7 Signature Story Highlights (Abayas, 57ers, Mukhawar, Sportwear, Outfits, Redesigned)',
-    'Worldwide Shipping & Direct Domain Ownership (Official UAE Storefront)',
+    'Worldwide Shipping Promise · Domain Owned With No Live Website, Funnel, or Ads',
   ],
   collections: ['Abayas', '57ers', 'Mukhawar', 'Sportwear', 'Outfits', 'Redesigned'],
   websiteUrl: 'https://fifty-seven.ae/',
@@ -206,69 +206,92 @@ export const CHAPTERS: ChapterMeta[] = [
 ];
 
 export const CHAPTER_01_HOOK =
-  '15.7K followers already admire your couture Reels, yet why do ready buyers hit a Coming Soon storefront while louder UAE maisons capture instant checkouts?';
+  'Active since 2018 yet still at 15.7K followers with no website, no landing pages, no funnel, and no paid ads: why are lesser labels crossing 100,000 followers while fifty seven sits idle?';
 
 export const CHAPTER_01_SUBHOOK =
-  'fifty seven possesses rare aesthetic authority across hand embroidered mukhawars, pastel lace abayas, and conscious everyday silhouettes. Without a frictionless commercial engine bridging Reels curiosity into direct global checkout, high intent collectors browse your feed and complete their purchase elsewhere.';
+  'fifty seven owns rare couture craft in an organic powerhouse niche where consistent posting alone easily clears 50,000 followers at a minimum, 80,000 to 100,000 cleanly, and 150,000 to 200,000 at healthy scale. Rex Media steps in to take full charge across social media production, daily management, your website and landing pages, conversion funnels, and paid ads.';
+
+export const NICHE_FOLLOWER_BENCHMARKS: AuditItem[] = [
+  {
+    index: '2018 · Now',
+    title: '15.7K Followers',
+    detail: '134 posts over nearly a decade with social media underleveraged and no live site, funnel, or ads.',
+  },
+  {
+    index: 'Worst Organic Floor',
+    title: '50,000+ Followers',
+    detail: 'Minimum organic reach this Emirati couture niche produces even at a conservative posting rate.',
+  },
+  {
+    index: 'Healthy 8 to 10 Yr Pace',
+    title: '80K to 100K Followers',
+    detail: 'Expected comfortable benchmark for a verified modest luxury house operating consistently since 2018.',
+  },
+  {
+    index: 'Category Leader Scale',
+    title: '150K to 200K Followers',
+    detail: 'Achievable ceiling when disciplined social production, funnel management, website, and paid ads align.',
+  },
+];
 
 export const WAITING_COSTS: PainOrGainCard[] = [
   {
     index: '01',
-    title: 'A Coming Soon Storefront Leakage',
+    title: '15.7K Since 2018 vs. 100K+ Niche Reality',
     detail:
-      'Every bio tap from international GCC and diaspora shoppers lands on an unlaunched storefront placeholder instead of a curated, instant mobile checkout.',
-    impactLabel: 'Lost Direct Basket Intent',
+      'In this couture niche, basic organic consistency clears 50,000 at worst, 80,000 to 100,000 decently, and 150,000 to 200,000 at peak health.',
+    impactLabel: 'Stalled 8 Year Equity',
   },
   {
     index: '02',
-    title: 'Manual DM Bottlenecks at Peak Hours',
+    title: 'No Website & Zero Landing Pages',
     detail:
-      'Collectors asking for length adjustments, fabric weights, or mukhawar pricing wait hours in Instagram requests while impulse luxury intent cools off.',
-    impactLabel: 'Unanswered High Ticket Inquiries',
+      'With no live e commerce website or collection landing pages, GCC and diaspora buyers tap your bio and hit a Coming Soon placeholder.',
+    impactLabel: 'Zero Self Serve Checkout',
   },
   {
     index: '03',
-    title: 'Zero Capture on Google & AI Search',
+    title: 'No Sales Funnel & Zero Paid Ads',
     detail:
-      'When buyers search bespoke Emirati mukhawar Dubai or conscious luxury abaya UAE, aggregators and heritage houses claim page one visibility.',
-    impactLabel: 'Invisible Organic Demand',
+      'Without Meta or TikTok paid ads or a structured discovery to checkout funnel, high margin collections rely solely on erratic feed reach.',
+    impactLabel: 'Uncaptured Buyer Demand',
   },
   {
     index: '04',
-    title: 'Unmonetized 15.7K Warm Audience',
+    title: 'Social Media Not Leveraged Properly',
     detail:
-      'Loyal 57ers who engage with Reels drops have no structured VIP waitlist, automated restock alerts, or seasonal pre order capture before Eid and Ramadan.',
-    impactLabel: 'Missed Repeat Collector Value',
+      'Only 134 posts since 2018 leaves creative production sparse and forces eager collectors into slow, unorganized Instagram DM threads.',
+    impactLabel: 'Leaked High Ticket Sales',
   },
 ];
 
 export const IMMEDIATE_GAINS: PainOrGainCard[] = [
   {
     index: '01',
-    title: 'Shoppable Luxury Storefront Live',
+    title: 'Full Website & Collection Landing Pages',
     detail:
-      'Transform the domain link in your bio into a tactile, mobile first digital flagship with transparent sizing guides, worldwide shipping rates, and one tap Apple Pay.',
-    impactLabel: '24/7 Global Order Capture',
+      'Launch a bespoke website and dedicated landing pages across all 6 lines with clear sizing, global shipping rates, and Apple Pay.',
+    impactLabel: '24/7 Direct Storefront',
   },
   {
     index: '02',
-    title: 'Reels to Checkout Attribution',
+    title: 'Social Production & Full Management',
     detail:
-      'Pair every new mukhawar, abaya, and sportwear Reel with direct collection links and retargeting sequences that turn views into tracked AED revenue.',
-    impactLabel: 'Predictable Drop Velocity',
+      'End to end Reels production, lookbook scripting, and daily social media management built to close the gap toward 80K to 200K followers.',
+    impactLabel: 'Consistent Niche Scale',
   },
   {
     index: '03',
-    title: 'Concierge WhatsApp Conversion Flow',
+    title: 'Conversion Funnel & Targeted Paid Ads',
     detail:
-      'Route custom tailoring questions through structured WhatsApp quick replies with fabric swatches, measurement charts, and instant payment links.',
-    impactLabel: 'Faster Custom Order Close',
+      'Install a complete discover to purchase funnel powered by Meta and TikTok ads driving ready buyers straight to shoppable pages.',
+    impactLabel: 'Predictable Daily Revenue',
   },
   {
     index: '04',
-    title: '57ers Collector Loyalty System',
+    title: 'Concierge Closing & 57ers Retention',
     detail:
-      'Build an owned database of repeat clients receiving private 48 hour early access to Redesigned and limited couture drops at full retail margin.',
+      'Pair rapid WhatsApp tailoring concierge with private 48 hour VIP previews so first time buyers return at full margin every season.',
     impactLabel: 'Zero Discount Erosion',
   },
 ];
@@ -309,27 +332,27 @@ export const PAID_ASSETS_STRENGTHS: AuditItem[] = [
 export const STRATEGIC_LEAKS_FIXED: AuditItem[] = [
   {
     index: '01',
-    title: 'Broken Bio Link Revenue Dead End',
+    title: 'No Website or Dedicated Collection Landing Pages',
     detail:
-      'Replacing the static Coming Soon screen with an editorial storefront immediately recovers international shoppers who prefer self serve checkout over messaging.',
+      'Launching the full storefront and dedicated collection landing pages eliminates the Coming Soon dead end and unlocks instant worldwide mobile checkout.',
   },
   {
     index: '02',
-    title: 'No Search Engine or AI Recommendation Footprint',
+    title: 'Zero Conversion Funnel & Zero Paid Ads',
     detail:
-      'Structuring schema markup, Arabic and English collection pages, and Google Business credibility ensures search engines recommend fifty seven alongside legacy houses.',
+      'Installing structured awareness to checkout funnels alongside targeted Meta and TikTok ads ensures winning designs reach ready buyers daily instead of waiting on luck.',
   },
   {
     index: '03',
-    title: 'Unstructured Reels Without Funnel Follow Through',
+    title: 'Social Media Underleveraged Since 2018 (15.7K vs. 100K+)',
     detail:
-      'Adding story sequencing, creator seeding codes, and dynamic catalog retargeting converts passive Reels saves into completed seasonal capsule orders.',
+      'With only 134 posts since 2018, structured social media production and daily management bridge the massive gap from 15.7K toward the 50K floor and 80K to 200K tier.',
   },
   {
     index: '04',
-    title: 'Disconnected DM & WhatsApp Inquiry Handling',
+    title: 'No Search Presence & Disconnected DM Handling',
     detail:
-      'Consolidating custom sizing requests and order confirmations into a tracked concierge workflow prevents missed messages during busy drop weekends.',
+      'Adding Google Search, AI discovery schema, and structured WhatsApp tailoring triage ensures zero inquiries slip through crowded Instagram message requests.',
   },
   {
     index: '05',
@@ -406,16 +429,16 @@ export const GROWTH_SERVICES: GrowthServiceNode[] = [
   {
     id: 'reels-production',
     index: '01',
-    title: 'Couture Reels & Editorial Drop Direction',
-    shortLabel: 'Couture Reels',
+    title: 'Social Media Production & Channel Management',
+    shortLabel: 'Social & Reels',
     classification: 'Demand & Content Engine',
     categories: ['demand'],
     problemSolved:
-      'Static garment posts fail to convey the movement of lace, talli embroidery, and silk drape needed to justify couture pricing online.',
+      'Launched in 2018 with only 134 posts and 15.7K followers, inconsistent social production leaves this 50K to 200K niche potential largely untapped.',
     execution:
-      'Weekly editorial Reels scripts, macro stitching hooks, styling transitions across Abayas and Mukhawar, and lookbook pacing tailored for saves and shares.',
+      'Full social media production and daily account management: weekly couture Reels scripts, macro embroidery hooks, carousel lookbooks, and drop cadence.',
     commercialOutcome:
-      'Higher qualified profile visits and organic reach across UAE, Saudi, and UK modest fashion buyers.',
+      'Compounds organic reach toward 80K to 100K+ followers while generating daily high intent profile traffic.',
     monthlyPriceAed: 3200,
     orbitAngleRad: 0,
     orbitRadius: 3.1,
@@ -425,16 +448,16 @@ export const GROWTH_SERVICES: GrowthServiceNode[] = [
   {
     id: 'storefront-conversion',
     index: '02',
-    title: 'Direct Storefront & Global Checkout Care',
-    shortLabel: 'Storefront Care',
+    title: 'E Commerce Website & Collection Landing Pages',
+    shortLabel: 'Website & Pages',
     classification: 'Direct Revenue Infrastructure',
     categories: ['conversion'],
     problemSolved:
-      'Visitors clicking fifty seven links currently encounter a Coming Soon wall that forces every sale into slow manual DMs.',
+      'There is currently no live website or dedicated landing page, forcing visitors onto a Coming Soon wall and slow manual Instagram DMs.',
     execution:
-      'Full mobile luxury catalog launch, collection filtering across 6 product lines, custom length selector, Apple Pay, and multi region shipping rules.',
+      'Custom e commerce website launch, high converting landing pages across all 6 product lines, custom length selector, Apple Pay, and worldwide shipping.',
     commercialOutcome:
-      'Converts browsing curiosity into self serve global orders 24 hours a day without losing impulsive luxury buyers.',
+      'Turns browsing curiosity into self serve global orders 24 hours a day with seamless mobile checkout.',
     monthlyPriceAed: 2400,
     orbitAngleRad: (Math.PI * 2) / 8,
     orbitRadius: 3.35,
@@ -463,16 +486,16 @@ export const GROWTH_SERVICES: GrowthServiceNode[] = [
   {
     id: 'paid-acquisition',
     index: '04',
-    title: 'Paid Meta & TikTok Drop Acquisition',
-    shortLabel: 'Paid Acquisition',
+    title: 'Full Funnel Paid Ads & Retargeting Engine',
+    shortLabel: 'Funnel & Paid Ads',
     classification: 'Scalable Buyer Acquisition',
     categories: ['demand', 'conversion'],
     problemSolved:
-      'Organic Instagram reach fluctuates sharply between drops, leaving collection revenue vulnerable to algorithm shifts.',
+      'Zero paid ads and zero conversion funnel leave collections exposed to organic feed fluctuations instead of scaling predictably toward 150K to 200K reach.',
     execution:
-      'Dynamic catalog ads, Reels engager retargeting, and geo segmented luxury lookalike campaigns across Dubai, Abu Dhabi, Riyadh, Doha, and London.',
+      'End to end Meta and TikTok ad campaigns, dynamic catalog retargeting, and full funnel landing page sequences across UAE, KSA, Qatar, Kuwait, and London.',
     commercialOutcome:
-      'Steady daily storefront traffic and profitable return on ad spend without resorting to margin killing discount codes.',
+      'Drives steady daily storefront traffic and profitable return on ad spend without resorting to margin killing discount codes.',
     monthlyPriceAed: 2200,
     orbitAngleRad: (Math.PI * 6) / 8,
     orbitRadius: 3.3,
