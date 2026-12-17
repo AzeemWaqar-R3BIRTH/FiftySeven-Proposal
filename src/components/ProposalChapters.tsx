@@ -32,7 +32,7 @@ import {
   STRATEGIC_LEAKS_FIXED,
   TOTAL_MONTHLY_INVESTMENT,
   WAITING_COSTS,
-  formatAed,
+  formatPkr,
 } from '../data/proposalData';
 import { GrowthArchitecture3D } from './GrowthArchitecture3D';
 import { RexMediaLogo } from './RexMediaLogo';
@@ -214,7 +214,7 @@ export const ProposalChapters: React.FC<ProposalChaptersProps> = ({
             {CHAPTERS[1].title}
           </h2>
           <p className="mt-4 max-w-3xl text-base leading-relaxed text-[#093B32]/80">
-            Active since 2018, fifty seven already owns authentic couture craft. Yet with no live website, no landing pages, no conversion funnel, and no paid ads, follower growth stalled at 15.7K in a niche built for 100K+ scale. Fixing these five bottlenecks lets Rex Media take full charge across content, website, funnels, and ads.
+            Active since 2018 with operations spanning Pakistan and K57 in Dubai, fifty seven already owns authentic couture craft. Yet with only 134 posts, zero conversion funnels, limited search visibility, and no paid ads, follower growth stalled at 15.7K while newer rivals passed 200K+.
           </p>
 
           {/* 2018 Origin vs. Niche Follower Trajectory Benchmark Strip */}
@@ -299,7 +299,7 @@ export const ProposalChapters: React.FC<ProposalChaptersProps> = ({
       </section>
 
       {/* =================================================================== */}
-      {/* CHAPTER 03 · THE COMPETITIVE LANDSCAPE (Ivory #FAF8F4 · 5 Rivals)   */}
+      {/* CHAPTER 03 · THE COMPETITIVE LANDSCAPE (Local Pakistan + UAE & GCC) */}
       {/* =================================================================== */}
       <section
         id="chapter-03"
@@ -313,63 +313,100 @@ export const ProposalChapters: React.FC<ProposalChaptersProps> = ({
           <h2 className="font-display mt-3 max-w-3xl text-3xl font-semibold text-[#093B32] sm:text-4xl">
             {CHAPTERS[2].title}
           </h2>
-          <p className="mt-4 max-w-2xl text-base leading-relaxed text-[#093B32]/80">
-            Five established UAE and Khaleeji luxury houses and marketplaces competing directly for abaya and mukhawar buyers today, and how fifty seven outperforms each without eroding retail margins.
+          <p className="mt-4 max-w-3xl text-base leading-relaxed text-[#093B32]/80">
+            Nine direct rivals across Pakistan and UAE luxury fashion competing for modest couture, pret, abaya, and mukhawar buyers today, and how fifty seven outperforms both local benchmarks and Gulf houses without eroding retail margins.
           </p>
 
-          <div className="mt-10 space-y-4">
-            {COMPETITORS.map((rival) => (
-              <article
-                key={rival.index}
-                className="border band-border bg-[#F2EFE9] p-6"
-              >
-                <div className="flex flex-wrap items-baseline justify-between gap-2 border-b band-border pb-3">
-                  <h3 className="font-display text-xl font-semibold text-[#093B32]">
-                    <span className="font-mono-tabular mr-3 text-xs text-[#7A522C]">
-                      {rival.index}
-                    </span>
-                    {rival.name}
-                  </h3>
-                  <a
-                    href={rival.domainUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 font-mono-tabular text-xs text-[#7A522C] hover:text-[#093B32]"
-                  >
-                    <span>{rival.domainLabel}</span>
-                    <ArrowUpRight className="h-3.5 w-3.5" />
-                  </a>
+          {(
+            [
+              {
+                market: 'Local Pakistan' as const,
+                eyebrow: 'Local Pakistan Category Rivals · Items 01 to 04',
+                note: 'High velocity local designer houses proving how consistent Reels production, strong positioning, and performance marketing outpace older accounts.',
+              },
+              {
+                market: 'UAE & GCC' as const,
+                eyebrow: 'UAE & GCC Category Rivals · Items 05 to 09',
+                note: 'Established Gulf couture houses and marketplaces competing directly with K57 Dubai and fifty seven worldwide shipping demand.',
+              },
+            ]
+          ).map((group, gIdx) => {
+            const groupRivals = COMPETITORS.filter((r) => r.market === group.market);
+            return (
+              <div key={group.market} className={gIdx === 0 ? 'mt-10' : 'mt-12'}>
+                <div className="mb-4 flex flex-col justify-between gap-2 border-b band-border pb-3 sm:flex-row sm:items-end">
+                  <div>
+                    <p className="font-mono-tabular text-xs font-semibold uppercase tracking-[0.16em] text-[#7A522C]">
+                      {group.eyebrow}
+                    </p>
+                    <p className="mt-1 text-sm text-[#093B32]/75">{group.note}</p>
+                  </div>
+                  <span className="font-mono-tabular shrink-0 text-xs font-semibold text-[#093B32]">
+                    {groupRivals.length} Tracked Rivals
+                  </span>
                 </div>
 
-                <div className="mt-4 grid grid-cols-1 gap-5 md:grid-cols-3">
-                  <div>
-                    <p className="font-mono-tabular text-[11px] uppercase tracking-[0.14em] text-[#7A522C]">
-                      Market Positioning
-                    </p>
-                    <p className="mt-1.5 text-sm leading-relaxed text-[#093B32]/85">
-                      {rival.positioning}
-                    </p>
-                  </div>
-                  <div>
-                    <p className="font-mono-tabular text-[11px] uppercase tracking-[0.14em] text-[#9A3412]">
-                      Why They Steal Orders
-                    </p>
-                    <p className="mt-1.5 text-sm leading-relaxed text-[#093B32]/85">
-                      {rival.howTheyCaptureDemand}
-                    </p>
-                  </div>
-                  <div>
-                    <p className="font-mono-tabular text-[11px] uppercase tracking-[0.14em] text-[#093B32]">
-                      fifty seven Counter Strategy
-                    </p>
-                    <p className="mt-1.5 text-sm font-medium leading-relaxed text-[#093B32]">
-                      {rival.counterStrategy}
-                    </p>
-                  </div>
+                <div className="space-y-4">
+                  {groupRivals.map((rival) => (
+                    <article
+                      key={rival.index}
+                      className="border band-border bg-[#F2EFE9] p-6"
+                    >
+                      <div className="flex flex-wrap items-baseline justify-between gap-2 border-b band-border pb-3">
+                        <div className="flex flex-wrap items-baseline gap-2.5">
+                          <h3 className="font-display text-xl font-semibold text-[#093B32]">
+                            <span className="font-mono-tabular mr-3 text-xs text-[#7A522C]">
+                              {rival.index}
+                            </span>
+                            {rival.name}
+                          </h3>
+                          <span className="font-mono-tabular text-[11px] uppercase tracking-[0.12em] text-[#7A522C]">
+                            · {rival.market}
+                          </span>
+                        </div>
+                        <a
+                          href={rival.domainUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 font-mono-tabular text-xs text-[#7A522C] hover:text-[#093B32]"
+                        >
+                          <span>{rival.domainLabel}</span>
+                          <ArrowUpRight className="h-3.5 w-3.5" />
+                        </a>
+                      </div>
+
+                      <div className="mt-4 grid grid-cols-1 gap-5 md:grid-cols-3">
+                        <div>
+                          <p className="font-mono-tabular text-[11px] uppercase tracking-[0.14em] text-[#7A522C]">
+                            Market Positioning
+                          </p>
+                          <p className="mt-1.5 text-sm leading-relaxed text-[#093B32]/85">
+                            {rival.positioning}
+                          </p>
+                        </div>
+                        <div>
+                          <p className="font-mono-tabular text-[11px] uppercase tracking-[0.14em] text-[#9A3412]">
+                            Why They Steal Orders
+                          </p>
+                          <p className="mt-1.5 text-sm leading-relaxed text-[#093B32]/85">
+                            {rival.howTheyCaptureDemand}
+                          </p>
+                        </div>
+                        <div>
+                          <p className="font-mono-tabular text-[11px] uppercase tracking-[0.14em] text-[#093B32]">
+                            fifty seven Counter Strategy
+                          </p>
+                          <p className="mt-1.5 text-sm font-medium leading-relaxed text-[#093B32]">
+                            {rival.counterStrategy}
+                          </p>
+                        </div>
+                      </div>
+                    </article>
+                  ))}
                 </div>
-              </article>
-            ))}
-          </div>
+              </div>
+            );
+          })}
         </div>
       </section>
 
@@ -625,7 +662,7 @@ export const ProposalChapters: React.FC<ProposalChaptersProps> = ({
                   Confirmed Monthly Growth Retainer
                 </p>
                 <p className="font-display mt-2 text-3xl font-semibold tracking-tight text-[#FAF8F4] sm:text-5xl">
-                  <span className="font-mono-tabular">{formatAed(TOTAL_MONTHLY_INVESTMENT)}</span>{' '}
+                  <span className="font-mono-tabular">{formatPkr(TOTAL_MONTHLY_INVESTMENT)}</span>{' '}
                   <span className="ml-1 text-base font-normal text-[#E5C6A0] sm:text-lg">per month</span>
                 </p>
                 <p className="mt-2 text-sm text-[#E5C6A0]">
@@ -671,7 +708,7 @@ export const ProposalChapters: React.FC<ProposalChaptersProps> = ({
 
                   <div className="shrink-0 sm:text-right">
                     <span className="font-mono-tabular text-lg font-semibold text-[#093B32]">
-                      {formatAed(svc.monthlyPriceAed)}
+                      {formatPkr(svc.monthlyPricePkr)}
                     </span>
                     <p className="text-xs text-[#7A522C]">monthly</p>
                   </div>

@@ -36,16 +36,19 @@ function assertNoHyphensOrDashes(value: string, label: string) {
   );
 }
 
-test('proposal structural integrity: 8 chapters, 5 rivals, 8 services, exact AED total', () => {
+test('proposal structural integrity: 8 chapters, local + UAE rivals, 8 services, exact PKR 350,000 monthly total', () => {
   assert.equal(CHAPTERS.length, 8);
-  assert.equal(COMPETITORS.length, 5);
+  assert.equal(COMPETITORS.length, 9);
+  assert.equal(COMPETITORS.filter((c) => c.market === 'Local Pakistan').length, 4);
+  assert.equal(COMPETITORS.filter((c) => c.market === 'UAE & GCC').length, 5);
   assert.equal(GROWTH_SERVICES.length, 8);
   assert.equal(WAITING_COSTS.length, 4);
   assert.equal(IMMEDIATE_GAINS.length, 4);
 
-  const serviceSum = GROWTH_SERVICES.reduce((acc, s) => acc + s.monthlyPriceAed, 0);
+  const serviceSum = GROWTH_SERVICES.reduce((acc, s) => acc + s.monthlyPricePkr, 0);
   assert.equal(serviceSum, TOTAL_MONTHLY_INVESTMENT);
-  assert.equal(TOTAL_MONTHLY_INVESTMENT, 14500);
+  assert.equal(TOTAL_MONTHLY_INVESTMENT, 350000);
+  assert.equal(/no website|no live website|coming soon/i.test(CHAPTER_01_HOOK), false);
 });
 
 test('agency contact details and CNAME match exact requirements', () => {
@@ -170,7 +173,26 @@ test('strict zero-hyphen and zero-dash rule across all visible copy, meta tags, 
   }
 });
 
-test('chapters 01 to 07 copy contains zero pricing figures', () => {
+test('chapters 01 to 07 copy contains zero pricing figures, zero AED, and zero negative website or landing page claims', () => {
+  const allCopyText = JSON.stringify({
+    CHAPTER_01_HOOK,
+    CHAPTER_01_SUBHOOK,
+    NICHE_FOLLOWER_BENCHMARKS,
+    WAITING_COSTS,
+    IMMEDIATE_GAINS,
+    PAID_ASSETS_STRENGTHS,
+    STRATEGIC_LEAKS_FIXED,
+    COMPETITORS,
+    GROWTH_SERVICES,
+    CHAPTER_05_PILLARS,
+    CHAPTER_06_PILLARS,
+    PERFORMANCE_FUNNEL,
+    ROADMAP_PHASES,
+    ACCOUNTABILITY_PILLARS,
+    OPTIONAL_ADDONS,
+    CLIENT_RESPONSIBILITIES,
+  });
+
   const preChapter08Text = JSON.stringify({
     CHAPTER_01_HOOK,
     CHAPTER_01_SUBHOOK,
@@ -186,5 +208,11 @@ test('chapters 01 to 07 copy contains zero pricing figures', () => {
     ROADMAP_PHASES,
     ACCOUNTABILITY_PILLARS,
   });
-  assert.equal(/14,500|3,200|2,400|1,800|2,200/.test(preChapter08Text), false);
+  assert.equal(/350,000|90,000|55,000|2,100,000|2,700,000|14,500|\bAED\b/.test(preChapter08Text), false);
+  assert.equal(
+    /landing page|no website|underperforming website|underutilized website|unoptimized website|passive catalog|website[^"]{0,40}leak|coming soon/i.test(
+      allCopyText,
+    ),
+    false,
+  );
 });

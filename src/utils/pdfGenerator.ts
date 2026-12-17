@@ -21,7 +21,7 @@ import {
   STRATEGIC_LEAKS_FIXED,
   TOTAL_MONTHLY_INVESTMENT,
   WAITING_COSTS,
-  formatAed,
+  formatPkr,
 } from '../data/proposalData';
 
 export interface PdfPageMetric {
@@ -54,7 +54,7 @@ const HAIRLINE: [number, number, number] = [214, 217, 211];
 const LEAK_BORDER: [number, number, number] = [228, 196, 180];
 
 /**
- * Builds an executive-grade, balanced 9-page branded PDF (1 Cover + 8 single-page Chapters)
+ * Builds an executive-grade, balanced 10-page branded PDF (1 Cover + Chapters 01 to 08, with Chapter 03 split cleanly into Local Pakistan and UAE & GCC Rivals)
  * with dynamically measured card heights so zero text overflows and zero orphan pages occur.
  */
 export function buildProposalPdfDocument(): GeneratedPdfResult {
@@ -311,7 +311,7 @@ export function buildProposalPdfDocument(): GeneratedPdfResult {
   recordLink('Instagram Reels', margin + 4, y + 23, CLIENT_PROFILE.instagramUrl);
   recordLink('Official Storefront', margin + 40, y + 23, CLIENT_PROFILE.websiteUrl);
   recordLink('Dubai Atelier Hub', margin + 82, y + 23, CLIENT_PROFILE.mapsQueryUrl);
-  y += snapH + 6.5;
+  y += snapH + 5.0;
 
   // Side-by-side 2-column layout: Waiting Costs (Left) vs Immediate Gains (Right)
   const halfGap = 5;
@@ -324,7 +324,7 @@ export function buildProposalPdfDocument(): GeneratedPdfResult {
   recordText('WHAT WAITING COSTS YOU EVERY DAY', margin, y);
   doc.setTextColor(...FOREST);
   recordText('IMMEDIATE BUSINESS GAINS', rightX, y);
-  y += 4.5;
+  y += 4.0;
 
   for (let i = 0; i < WAITING_COSTS.length; i++) {
     const cost = WAITING_COSTS[i];
@@ -340,7 +340,7 @@ export function buildProposalPdfDocument(): GeneratedPdfResult {
     const cDetailLines = splitLines(cost.detail, halfW - 7.5);
     const gDetailLines = splitLines(gain.detail, halfW - 7.5);
 
-    const calcCardH = (tLen: number, dLen: number) => 5.8 + 4.4 + tLen * 4.0 + dLen * 3.75 + 4.0;
+    const calcCardH = (tLen: number, dLen: number) => 5.5 + 4.1 + tLen * 3.9 + dLen * 3.65 + 3.4;
     const rowH = Math.max(
       calcCardH(cTitleLines.length, cDetailLines.length),
       calcCardH(gTitleLines.length, gDetailLines.length),
@@ -353,13 +353,13 @@ export function buildProposalPdfDocument(): GeneratedPdfResult {
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(7.2);
     doc.setTextColor(...TERRACOTTA);
-    recordText(cost.impactLabel.toUpperCase(), margin + 3.8, y + 5.2);
+    recordText(cost.impactLabel.toUpperCase(), margin + 3.8, y + 4.9);
     doc.setFontSize(8.8);
-    let cy = drawLinesExact(cTitleLines, `${cost.index} · ${cost.title}`, margin + 3.8, y + 9.8, 4.0);
+    let cy = drawLinesExact(cTitleLines, `${cost.index} · ${cost.title}`, margin + 3.8, y + 9.2, 3.9);
     doc.setFont('helvetica', 'normal');
     doc.setFontSize(8.0);
     doc.setTextColor(...INK_MUTED);
-    cy = drawLinesExact(cDetailLines, cost.detail, margin + 3.8, cy + 0.7, 3.75);
+    cy = drawLinesExact(cDetailLines, cost.detail, margin + 3.8, cy + 0.6, 3.65);
     if (cy > y + rowH + 0.5) boxOverflows += 1;
 
     // Right Card (Immediate Gain)
@@ -367,34 +367,34 @@ export function buildProposalPdfDocument(): GeneratedPdfResult {
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(7.2);
     doc.setTextColor(...BRONZE);
-    recordText(gain.impactLabel.toUpperCase(), rightX + 3.8, y + 5.2);
+    recordText(gain.impactLabel.toUpperCase(), rightX + 3.8, y + 4.9);
     doc.setFontSize(8.8);
     doc.setTextColor(...FOREST);
-    let gy = drawLinesExact(gTitleLines, `${gain.index} · ${gain.title}`, rightX + 3.8, y + 9.8, 4.0);
+    let gy = drawLinesExact(gTitleLines, `${gain.index} · ${gain.title}`, rightX + 3.8, y + 9.2, 3.9);
     doc.setFont('helvetica', 'normal');
     doc.setFontSize(8.0);
     doc.setTextColor(...INK_MUTED);
-    gy = drawLinesExact(gDetailLines, gain.detail, rightX + 3.8, gy + 0.7, 3.75);
+    gy = drawLinesExact(gDetailLines, gain.detail, rightX + 3.8, gy + 0.6, 3.65);
     if (gy > y + rowH + 0.5) boxOverflows += 1;
 
-    y += rowH + 4.2;
+    y += rowH + 3.2;
   }
 
   // Executive Commercial Mandate Summary Strip at bottom of Page 2
-  const ch1FootH = 24;
-  y = ensureSpace(y + 1, ch1FootH, 'Chapter 01 · The Urgent Wake Up');
-  drawCardShell(margin, y + 1, contentWidth, ch1FootH, FOREST, FOREST);
+  const ch1FootH = 22.5;
+  y = ensureSpace(y, ch1FootH, 'Chapter 01 · The Urgent Wake Up');
+  drawCardShell(margin, y, contentWidth, ch1FootH, FOREST, FOREST);
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(8);
   doc.setTextColor(...GOLD);
-  recordText('FULL DIGITAL OWNERSHIP · FROM 15.7K STALLED REACH TO 100K+ CATEGORY SCALE', margin + 5, y + 7.8);
+  recordText('FULL DIGITAL OWNERSHIP · FROM 15.7K STALLED REACH TO 100K+ CATEGORY SCALE', margin + 5, y + 6.8);
   doc.setFont('helvetica', 'normal');
-  doc.setFontSize(8.4);
+  doc.setFontSize(8.2);
   doc.setTextColor(...IVORY);
   const ch1FootCopy =
-    'Rex Media assumes full execution across social media production, daily channel management, bespoke storefront and landing pages, conversion funnels, and targeted paid ads so fifty seven captures its true market ceiling.';
-  const ch1FootEnd = drawLinesExact(splitLines(ch1FootCopy, contentWidth - 10), ch1FootCopy, margin + 5, y + 13.8, 4.0);
-  if (ch1FootEnd > y + 1 + ch1FootH + 0.5) boxOverflows += 1;
+    'Rex Media assumes full execution across social media production, post production, daily channel management, SEO, Local SEO, GEO, AIO, and targeted paid ads so fifty seven captures its true market ceiling.';
+  const ch1FootEnd = drawLinesExact(splitLines(ch1FootCopy, contentWidth - 10), ch1FootCopy, margin + 5, y + 12.6, 3.9);
+  if (ch1FootEnd > y + ch1FootH + 0.5) boxOverflows += 1;
 
   // =========================================================================
   // PAGE 3 · CHAPTER 02: BRAND AUDIT & THE REVENUE LEAK (ONE BALANCED PAGE)
@@ -409,7 +409,7 @@ export function buildProposalPdfDocument(): GeneratedPdfResult {
   doc.setFontSize(8.8);
   doc.setTextColor(...INK_MUTED);
   const ch2Intro =
-    'Active since 2018, fifty seven already owns authentic couture craft. Yet with no live website, no landing pages, no conversion funnel, and no paid ads, follower growth stalled at 15.7K in a niche built for 100K+ scale.';
+    'Active since 2018 with operations across Pakistan and K57 in Dubai, fifty seven already owns authentic couture craft. Yet with only 134 posts, zero conversion funnels, limited search visibility, and no paid ads, follower growth stalled at 15.7K while newer rivals passed 200K+.';
   y = drawLinesExact(splitLines(ch2Intro, contentWidth), ch2Intro, margin, y, 4.1) + 4;
 
   doc.setFont('helvetica', 'bold');
@@ -508,24 +508,17 @@ export function buildProposalPdfDocument(): GeneratedPdfResult {
   }
 
   // =========================================================================
-  // PAGE 4 · CHAPTER 03: THE COMPETITIVE LANDSCAPE (ALL 5 RIVALS ON ONE PAGE)
+  // PAGES 4 & 5 · CHAPTER 03: COMPETITIVE LANDSCAPE (LOCAL PAKISTAN + UAE/GCC)
   // =========================================================================
-  doc.addPage();
-  tocChapterPages['03'] = doc.getNumberOfPages();
-  drawLightPageChrome('Chapter 03 · The Competitive Landscape');
-
-  y = drawChapterHeading(CHAPTERS[2].eyebrow, CHAPTERS[2].title);
-  doc.setFont('helvetica', 'normal');
-  doc.setFontSize(8.8);
-  doc.setTextColor(...INK_MUTED);
-  const ch3Intro =
-    'Five established UAE and Khaleeji luxury houses and marketplaces competing directly for abaya and mukhawar buyers today, and how fifty seven outperforms each without eroding retail margins.';
-  y = drawLinesExact(splitLines(ch3Intro, contentWidth), ch3Intro, margin, y, 4.1) + 4.5;
-
   const rivalColGap = 5;
   const rivalColW = (contentWidth - 8 - rivalColGap * 2) / 3; // ~54mm each
 
-  for (const rival of COMPETITORS) {
+  const drawRivalCard = (
+    rival: (typeof COMPETITORS)[number],
+    cursorY: number,
+    pageLabel: string,
+    cardGap: number,
+  ): number => {
     doc.setFont('helvetica', 'normal');
     doc.setFontSize(7.9);
     const posLines = splitLines(rival.positioning, rivalColW);
@@ -536,28 +529,57 @@ export function buildProposalPdfDocument(): GeneratedPdfResult {
     const maxBodyLines = Math.max(posLines.length, capLines.length, ctrLines.length);
     const cardH = 16 + maxBodyLines * 3.85 + 4.2;
 
-    y = ensureSpace(y, cardH + 2, 'Chapter 03 · Competitive Landscape');
-    drawCardShell(margin, y, contentWidth, cardH, STONE, HAIRLINE);
+    const nextY = ensureSpace(cursorY, cardH + 2, pageLabel);
+    drawCardShell(margin, nextY, contentWidth, cardH, STONE, HAIRLINE);
 
     // Card header bar
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(10);
     doc.setTextColor(...FOREST);
-    recordText(`${rival.index} · ${rival.name}`, margin + 4, y + 6.4);
+    recordText(`${rival.index} · ${rival.name}`, margin + 4, nextY + 6.4);
 
     doc.setFont('helvetica', 'normal');
     doc.setFontSize(8);
     doc.setTextColor(...BRONZE);
-    recordLink(rival.domainLabel, pageWidth - margin - 4 - doc.getTextWidth(rival.domainLabel), y + 6.4, rival.domainUrl);
+    recordLink(
+      rival.domainLabel,
+      pageWidth - margin - 4 - doc.getTextWidth(rival.domainLabel),
+      nextY + 6.4,
+      rival.domainUrl,
+    );
 
     doc.setDrawColor(...HAIRLINE);
     doc.setLineWidth(0.2);
-    doc.line(margin + 4, y + 9.0, pageWidth - margin - 4, y + 9.0);
+    doc.line(margin + 4, nextY + 9.0, pageWidth - margin - 4, nextY + 9.0);
 
     const cols = [
-      { label: 'MARKET POSITIONING', color: BRONZE, lines: posLines, raw: rival.positioning, textColor: INK_MUTED, size: 7.9, style: 'normal' as const },
-      { label: 'WHY THEY STEAL ORDERS', color: TERRACOTTA, lines: capLines, raw: rival.howTheyCaptureDemand, textColor: INK_MUTED, size: 7.9, style: 'normal' as const },
-      { label: 'FIFTY SEVEN COUNTER STRATEGY', color: FOREST, lines: ctrLines, raw: rival.counterStrategy, textColor: FOREST, size: 7.8, style: 'bold' as const },
+      {
+        label: 'MARKET POSITIONING',
+        color: BRONZE,
+        lines: posLines,
+        raw: rival.positioning,
+        textColor: INK_MUTED,
+        size: 7.9,
+        style: 'normal' as const,
+      },
+      {
+        label: 'WHY THEY STEAL ORDERS',
+        color: TERRACOTTA,
+        lines: capLines,
+        raw: rival.howTheyCaptureDemand,
+        textColor: INK_MUTED,
+        size: 7.9,
+        style: 'normal' as const,
+      },
+      {
+        label: 'FIFTY SEVEN COUNTER STRATEGY',
+        color: FOREST,
+        lines: ctrLines,
+        raw: rival.counterStrategy,
+        textColor: FOREST,
+        size: 7.8,
+        style: 'bold' as const,
+      },
     ];
 
     cols.forEach((col, cIdx) => {
@@ -565,16 +587,79 @@ export function buildProposalPdfDocument(): GeneratedPdfResult {
       doc.setFont('helvetica', 'bold');
       doc.setFontSize(6.9);
       doc.setTextColor(...col.color);
-      recordText(col.label, cx, y + 13.4);
+      recordText(col.label, cx, nextY + 13.4);
 
       doc.setFont('helvetica', col.style);
       doc.setFontSize(col.size);
       doc.setTextColor(...col.textColor);
-      const endY = drawLinesExact(col.lines, col.raw, cx, y + 17.4, 3.85);
-      if (endY > y + cardH + 0.5) boxOverflows += 1;
+      const endY = drawLinesExact(col.lines, col.raw, cx, nextY + 17.4, 3.85);
+      if (endY > nextY + cardH + 0.5) boxOverflows += 1;
     });
 
-    y += cardH + 5.2;
+    return nextY + cardH + cardGap;
+  };
+
+  // PAGE 4 · CHAPTER 03 (PART 1): LOCAL PAKISTAN CATEGORY RIVALS (01 TO 04)
+  doc.addPage();
+  tocChapterPages['03'] = doc.getNumberOfPages();
+  drawLightPageChrome('Chapter 03 · Local Pakistan Category Rivals');
+
+  y = drawChapterHeading(CHAPTERS[2].eyebrow, CHAPTERS[2].title);
+  doc.setFont('helvetica', 'normal');
+  doc.setFontSize(8.8);
+  doc.setTextColor(...INK_MUTED);
+  const ch3LocalIntro =
+    'Four high velocity Pakistani fashion houses proving that market longevity alone never guarantees digital authority without consistent Reels production, positioning clarity, and paid conversion funnels.';
+  y = drawLinesExact(splitLines(ch3LocalIntro, contentWidth), ch3LocalIntro, margin, y, 4.1) + 4;
+
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(8.4);
+  doc.setTextColor(...BRONZE);
+  recordText('LOCAL PAKISTAN CATEGORY RIVALS · ITEMS 01 TO 04', margin, y);
+  y += 4.5;
+
+  const localRivals = COMPETITORS.filter((r) => r.market === 'Local Pakistan');
+  for (const rival of localRivals) {
+    y = drawRivalCard(rival, y, 'Chapter 03 · Local Pakistan Rivals', 5.2);
+  }
+
+  // Executive Local Market Takeaway Strip at bottom of Page 4
+  const ch3LocalFootH = 26;
+  y = ensureSpace(y + 1, ch3LocalFootH, 'Chapter 03 · Local Pakistan Rivals');
+  drawCardShell(margin, y + 1, contentWidth, ch3LocalFootH, FOREST, FOREST);
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(8);
+  doc.setTextColor(...GOLD);
+  recordText('LOCAL COMPETITIVE REALITY · SPEED BEATS TENURE WITHOUT A SYSTEM', margin + 5, y + 8);
+  doc.setFont('helvetica', 'normal');
+  doc.setFontSize(8.4);
+  doc.setTextColor(...IVORY);
+  const ch3LocalFootCopy =
+    'Zainab Shamsi Studio launched in 2024 and crossed 221K followers while Maria Sajjad scaled past 500K+ on her primary page. Installing Rex Media full ecosystem execution lets fifty seven reclaim its category lead across Pakistan.';
+  const ch3LocalEnd = drawLinesExact(
+    splitLines(ch3LocalFootCopy, contentWidth - 10),
+    ch3LocalFootCopy,
+    margin + 5,
+    y + 14.2,
+    4.1,
+  );
+  if (ch3LocalEnd > y + 1 + ch3LocalFootH + 0.5) boxOverflows += 1;
+
+  // PAGE 5 · CHAPTER 03 (PART 2): UAE & GCC CATEGORY RIVALS (05 TO 09)
+  doc.addPage();
+  drawLightPageChrome('Chapter 03 · UAE & GCC Category Rivals');
+
+  y = drawChapterHeading('Chapter 03 Continued · UAE & GCC Category Rivals', 'Direct Gulf Luxury Benchmarks');
+  doc.setFont('helvetica', 'normal');
+  doc.setFontSize(8.8);
+  doc.setTextColor(...INK_MUTED);
+  const ch3UaeIntro =
+    'Five established UAE and Khaleeji couture houses and marketplaces competing directly with K57 Dubai and fifty seven worldwide shipping demand, and how we win direct full margin orders against each.';
+  y = drawLinesExact(splitLines(ch3UaeIntro, contentWidth), ch3UaeIntro, margin, y, 4.1) + 4.5;
+
+  const uaeRivals = COMPETITORS.filter((r) => r.market === 'UAE & GCC');
+  for (const rival of uaeRivals) {
+    y = drawRivalCard(rival, y, 'Chapter 03 · UAE & GCC Rivals', 4.6);
   }
 
   // =========================================================================
@@ -589,7 +674,7 @@ export function buildProposalPdfDocument(): GeneratedPdfResult {
   doc.setFontSize(8.8);
   doc.setTextColor(...INK_MUTED);
   const ch4Intro =
-    'Eight interconnected commercial stations engineered for fifty seven across content production, storefront conversion, organic search, paid acquisition, WhatsApp concierge, VIP loyalty, creator proof, and revenue attribution.';
+    'Eight interconnected commercial stations engineered for fifty seven across social production, post production, organic search, paid acquisition, WhatsApp concierge, VIP loyalty, creator proof, and revenue attribution.';
   y = drawLinesExact(splitLines(ch4Intro, contentWidth), ch4Intro, margin, y, 4.1) + 4.5;
 
   for (let row = 0; row < GROWTH_SERVICES.length; row += 2) {
@@ -652,7 +737,7 @@ export function buildProposalPdfDocument(): GeneratedPdfResult {
   doc.setFontSize(8.3);
   doc.setTextColor(...IVORY);
   const ch4FootCopy =
-    'Rather than isolated freelance deliverables, all eight stations operate under one unified commercial dashboard connecting Reels reach, direct storefront checkout, WhatsApp tailoring concierge, and 57ers repeat orders.';
+    'Rather than isolated freelance deliverables, all eight stations operate under one unified commercial dashboard connecting Reels reach, direct enquiry closing, WhatsApp tailoring concierge, and 57ers repeat orders.';
   const ch4FootEnd = drawLinesExact(splitLines(ch4FootCopy, contentWidth - 10), ch4FootCopy, margin + 5, y + 13.6, 4.0);
   if (ch4FootEnd > y + 1 + ch4FootH + 0.5) boxOverflows += 1;
 
@@ -719,12 +804,12 @@ export function buildProposalPdfDocument(): GeneratedPdfResult {
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(8);
   doc.setTextColor(...GOLD);
-  recordText('DIRECT CONVERSION ADVANTAGE · OWNED STOREFRONT EQUITY', margin + 5, y + 9.2);
+  recordText('DIRECT CONVERSION ADVANTAGE · OWNED BRAND EQUITY', margin + 5, y + 9.2);
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(8.6);
   doc.setTextColor(...IVORY);
   const ch5FootCopy =
-    'By pairing verified Google presence, structured AI product schema, and instant Apple Pay checkout, fifty seven captures high intent UAE, GCC, and UK shoppers directly while preserving full retail margin.';
+    'By pairing verified Google presence, Local SEO for Pakistan and Dubai, structured AI discovery schema, and rapid concierge closing, fifty seven captures high intent buyers directly while preserving full retail margin.';
   drawLinesExact(splitLines(ch5FootCopy, contentWidth - 10), ch5FootCopy, margin + 5, y + 15.6, 4.2);
 
   // =========================================================================
@@ -983,7 +1068,7 @@ export function buildProposalPdfDocument(): GeneratedPdfResult {
   doc.setFont('times', 'bold');
   doc.setFontSize(19);
   doc.setTextColor(...IVORY);
-  recordText(`${formatAed(TOTAL_MONTHLY_INVESTMENT)} / month`, margin + 5, y + 15.8);
+  recordText(`${formatPkr(TOTAL_MONTHLY_INVESTMENT)} / month`, margin + 5, y + 15.8);
   doc.setFont('helvetica', 'normal');
   doc.setFontSize(8);
   doc.setTextColor(...SAND);
@@ -1017,7 +1102,7 @@ export function buildProposalPdfDocument(): GeneratedPdfResult {
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(9.2);
     doc.setTextColor(...FOREST);
-    recordText(formatAed(svc.monthlyPriceAed), pageWidth - margin - 3.5, y + 6.6, {
+    recordText(formatPkr(svc.monthlyPricePkr), pageWidth - margin - 3.5, y + 6.6, {
       align: 'right',
     });
 
@@ -1117,7 +1202,7 @@ export function buildProposalPdfDocument(): GeneratedPdfResult {
   doc.setFontSize(7.6);
   doc.setTextColor(...SAND);
   recordText(
-    `Proposal Portal: ${CLIENT_PROFILE.subdomain} · Monthly Retainer: ${formatAed(TOTAL_MONTHLY_INVESTMENT)} / month (Paid Media Separate)`,
+    `Proposal Portal: ${CLIENT_PROFILE.subdomain} · Monthly Retainer: ${formatPkr(TOTAL_MONTHLY_INVESTMENT)} / month (Paid Media Separate)`,
     margin + 5,
     y + 19.6,
   );

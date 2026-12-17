@@ -1,8 +1,8 @@
-import { AGENCY_INFO, CLIENT_PROFILE, TOTAL_MONTHLY_INVESTMENT, formatAed } from '../data/proposalData';
+import { AGENCY_INFO, CLIENT_PROFILE, TOTAL_MONTHLY_INVESTMENT, formatPkr } from '../data/proposalData';
 
 export const BOOKING_SCOPES = [
   'Full 8 Service Monthly Growth Retainer',
-  'Storefront Launch & Couture Reels Priority',
+  'Production, Paid Ads & Couture Reels Priority',
   'Full Retainer Plus Custom Add On Scope',
   'Executive Strategy Call Only',
 ] as const;
@@ -26,7 +26,7 @@ export function buildBookingBody(input: BookingMessageInput): string {
     '',
     `We are ready to proceed with the ${CLIENT_PROFILE.brandName} Commercial Growth Proposal.`,
     `Selected Scope: ${input.scope}`,
-    `Confirmed Monthly Investment: ${formatAed(TOTAL_MONTHLY_INVESTMENT)} per month (ad spend separate)`,
+    `Confirmed Monthly Investment: ${formatPkr(TOTAL_MONTHLY_INVESTMENT)} per month (ad spend separate)`,
     `Brand Handle: ${CLIENT_PROFILE.instagramHandle}`,
     input.contactName.trim() ? `Contact Name: ${input.contactName.trim()}` : '',
     input.preferredChannelNote.trim() ? `Preferred Timing: ${input.preferredChannelNote.trim()}` : '',

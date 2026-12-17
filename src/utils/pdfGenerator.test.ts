@@ -1,9 +1,15 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { CHAPTER_01_HOOK, GROWTH_SERVICES, TOTAL_MONTHLY_INVESTMENT, formatAed } from '../data/proposalData';
+import {
+  CHAPTER_01_HOOK,
+  COMPETITORS,
+  GROWTH_SERVICES,
+  TOTAL_MONTHLY_INVESTMENT,
+  formatPkr,
+} from '../data/proposalData';
 import { buildProposalPdfDocument } from './pdfGenerator';
 
-test('branded PDF generator produces multi-page document with logos, links, exact pricing, and zero hyphens', () => {
+test('branded PDF generator produces multi-page document with logos, links, exact PKR pricing, dual rivals, and zero hyphens', () => {
   const result = buildProposalPdfDocument();
 
   assert.ok(result.pageCount >= 6, `Expected >= 6 pages, got ${result.pageCount}`);
@@ -12,13 +18,25 @@ test('branded PDF generator produces multi-page document with logos, links, exac
   const joined = result.renderedLines.join('\n');
   assert.ok(joined.includes(CHAPTER_01_HOOK), 'PDF must include exact Chapter 01 hook');
   assert.ok(
-    joined.includes(`${formatAed(TOTAL_MONTHLY_INVESTMENT)} / month`),
-    'PDF must include exact Chapter 08 total monthly price',
+    joined.includes(`${formatPkr(TOTAL_MONTHLY_INVESTMENT)} / month`),
+    'PDF must include exact Chapter 08 total monthly PKR price',
   );
+  assert.equal(/14,500|2,100,000|2,700,000/.test(joined), false, 'PDF must not include old AED or 6-month cumulative totals');
+  assert.equal(
+    /landing page|no website|underperforming website|underutilized website|unoptimized website|passive catalog|website.*leak|coming soon/i.test(
+      joined,
+    ),
+    false,
+    'PDF must not contain negative website claims or missing landing page mentions',
+  );
+
+  for (const rival of COMPETITORS) {
+    assert.ok(joined.includes(rival.name), `PDF must include competitor ${rival.name}`);
+  }
 
   for (const svc of GROWTH_SERVICES) {
     assert.ok(joined.includes(svc.title), `PDF must include service ${svc.title}`);
-    assert.ok(joined.includes(formatAed(svc.monthlyPriceAed)), `PDF must include price for ${svc.index}`);
+    assert.ok(joined.includes(formatPkr(svc.monthlyPricePkr)), `PDF must include PKR price for ${svc.index}`);
   }
 
   // Clickable external links check
@@ -49,8 +67,8 @@ test('branded PDF generator produces multi-page document with logos, links, exac
   const buffer = result.doc.output('arraybuffer');
   assert.ok(buffer.byteLength > 15000, 'PDF output bytes should be > 15KB');
 
-  // Strict editorial layout balance: exact 9 pages (1 Cover + 8 balanced chapters), zero box overflows, zero orphan pages
-  assert.equal(result.pageCount, 9, `Expected exact 9 balanced pages (Cover + 8 chapters), got ${result.pageCount}`);
+  // Strict editorial layout balance: exact 10 pages (Cover + Ch 01-08 with Ch 03 Local & UAE pages), zero overflows
+  assert.equal(result.pageCount, 10, `Expected exact 10 balanced pages, got ${result.pageCount}`);
   assert.equal(result.boxOverflows, 0, `Detected ${result.boxOverflows} text-to-box overflows in PDF`);
   for (const m of result.pageMetrics) {
     assert.ok(

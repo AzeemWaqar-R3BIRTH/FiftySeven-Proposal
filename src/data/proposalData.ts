@@ -41,8 +41,11 @@ export interface AuditItem {
   detail: string;
 }
 
+export type CompetitorMarket = 'Local Pakistan' | 'UAE & GCC';
+
 export interface CompetitorProfile {
   index: string;
+  market: CompetitorMarket;
   name: string;
   domainLabel: string;
   domainUrl: string;
@@ -63,7 +66,7 @@ export interface GrowthServiceNode {
   problemSolved: string;
   execution: string;
   commercialOutcome: string;
-  monthlyPriceAed: number;
+  monthlyPricePkr: number;
   orbitAngleRad: number;
   orbitRadius: number;
   orbitElevation: number;
@@ -133,13 +136,13 @@ export const CLIENT_PROFILE: ClientProfile = {
   industry: 'Contemporary Emirati Couture & Modest Luxury Atelier',
   positioning: 'Bespoke Abayas, Hand Embroidered Mukhawars, Sportwear & Collector Pieces',
   tagline: 'Design freely & consciously',
-  cityAndDispatch: 'Dubai & UAE Atelier Dispatch · Worldwide Shipping',
+  cityAndDispatch: 'Pakistan & Dubai (K57) Operations · Worldwide Shipping',
   operatingCadence: 'Daily Concierge Ordering · Seasonal Capsule Drops & Custom Sizing',
   verifiedAssets: [
     'Active Since 2018 · 15.7K Followers & Meta Verified Presence (@byfiftyseven)',
     '134 Curated Posts & Reels (Untapped 50K Floor to 200K Niche Potential)',
     '7 Signature Story Highlights (Abayas, 57ers, Mukhawar, Sportwear, Outfits, Redesigned)',
-    'Worldwide Shipping Promise · Domain Owned With No Live Website, Funnel, or Ads',
+    'Pakistan & Dubai (K57) Presence · Worldwide Shipping Operating Without Funnels, Paid Ads, or SEO Scale',
   ],
   collections: ['Abayas', '57ers', 'Mukhawar', 'Sportwear', 'Outfits', 'Redesigned'],
   websiteUrl: 'https://fifty-seven.ae/',
@@ -170,7 +173,7 @@ export const CHAPTERS: ChapterMeta[] = [
     number: '03',
     shortNavLabel: '03 · Rivals',
     title: 'The Competitive Landscape',
-    eyebrow: 'Chapter 03 · Direct UAE Category Rivals',
+    eyebrow: 'Chapter 03 · Local Pakistan & UAE Category Rivals',
   },
   {
     id: 'chapter-04',
@@ -210,21 +213,21 @@ export const CHAPTERS: ChapterMeta[] = [
 ];
 
 export const CHAPTER_01_HOOK =
-  'Active since 2018 yet still at 15.7K followers with no website, no landing pages, no funnel, and no paid ads: why are lesser labels crossing 100,000 followers while fifty seven sits idle?';
+  'Active since 2018 yet stalled at 15.7K followers with only 134 posts, zero conversion funnel, and no paid ads: why are newer labels crossing 200,000+ followers while fifty seven loses market share?';
 
 export const CHAPTER_01_SUBHOOK =
-  'fifty seven owns rare couture craft in an organic powerhouse niche where consistent posting alone easily clears 50,000 followers at a minimum, 80,000 to 100,000 cleanly, and 150,000 to 200,000 at healthy scale. Rex Media steps in to take full charge across social media production, daily management, your website and landing pages, conversion funnels, and paid ads.';
+  'fifty seven owns rare couture craft and dual Pakistan plus Dubai K57 presence in an organic powerhouse niche where consistent posting alone clears 50,000 followers at a minimum, 80,000 to 100,000 cleanly, and 150,000 to 200,000 at healthy scale. Rex Media steps in to take full charge across social media production, post production, daily management, full funnel paid ads, SEO, Local SEO, GEO, and AIO.';
 
 export const NICHE_FOLLOWER_BENCHMARKS: AuditItem[] = [
   {
     index: '2018 · Now',
     title: '15.7K Followers',
-    detail: '134 posts over nearly a decade with social media underleveraged and no live site, funnel, or ads.',
+    detail: '134 posts over nearly a decade with social media underleveraged, no structured conversion funnel, and zero paid ads.',
   },
   {
     index: 'Worst Organic Floor',
     title: '50,000+ Followers',
-    detail: 'Minimum organic reach this Emirati couture niche produces even at a conservative posting rate.',
+    detail: 'Minimum organic reach this modest couture niche produces even at a conservative posting rate.',
   },
   {
     index: 'Healthy 8 to 10 Yr Pace',
@@ -234,37 +237,37 @@ export const NICHE_FOLLOWER_BENCHMARKS: AuditItem[] = [
   {
     index: 'Category Leader Scale',
     title: '150K to 200K Followers',
-    detail: 'Achievable ceiling when disciplined social production, funnel management, website, and paid ads align.',
+    detail: 'Achievable ceiling when disciplined social production, daily channel management, structured funnels, and paid ads align.',
   },
 ];
 
 export const WAITING_COSTS: PainOrGainCard[] = [
   {
     index: '01',
-    title: '15.7K Since 2018 vs. 100K+ Niche Reality',
+    title: '15.7K Since 2018 vs. 200K+ Rival Reality',
     detail:
-      'In this couture niche, basic organic consistency clears 50,000 at worst, 80,000 to 100,000 decently, and 150,000 to 200,000 at peak health.',
+      'In this couture niche, basic organic consistency clears 50,000 at worst and 80,000 to 200,000 cleanly, while newer local rivals like Zainab Shamsi Studio passed 221K.',
     impactLabel: 'Stalled 8 Year Equity',
   },
   {
     index: '02',
-    title: 'No Website & Zero Landing Pages',
+    title: 'Low Posting Cadence & Unrepeatable Reach',
     detail:
-      'With no live e commerce website or collection landing pages, GCC and diaspora buyers tap your bio and hit a Coming Soon placeholder.',
-    impactLabel: 'Zero Self Serve Checkout',
+      'Only 134 posts over eight years averages roughly one post per month, leaving rare 112K viral spikes surrounded by 3K to 4K median Reel views.',
+    impactLabel: 'Inconsistent Organic Velocity',
   },
   {
     index: '03',
     title: 'No Sales Funnel & Zero Paid Ads',
     detail:
-      'Without Meta or TikTok paid ads or a structured discovery to checkout funnel, high margin collections rely solely on erratic feed reach.',
+      'Without Meta or TikTok paid ads or a structured awareness to purchase funnel, high margin collections rely solely on erratic organic feed reach.',
     impactLabel: 'Uncaptured Buyer Demand',
   },
   {
     index: '04',
     title: 'Social Media Not Leveraged Properly',
     detail:
-      'Only 134 posts since 2018 leaves creative production sparse and forces eager collectors into slow, unorganized Instagram DM threads.',
+      'Sparse creative output across Instagram and Facebook forces eager collectors into slow, unorganized DM threads instead of guided conversion flows.',
     impactLabel: 'Leaked High Ticket Sales',
   },
 ];
@@ -272,23 +275,23 @@ export const WAITING_COSTS: PainOrGainCard[] = [
 export const IMMEDIATE_GAINS: PainOrGainCard[] = [
   {
     index: '01',
-    title: 'Full Website & Collection Landing Pages',
+    title: 'Full Production & Creative Post Production',
     detail:
-      'Launch a bespoke website and dedicated landing pages across all 6 lines with clear sizing, global shipping rates, and Apple Pay.',
-    impactLabel: '24/7 Direct Storefront',
+      'Deliver 12 professionally shot and edited Reels plus 8 static or carousel posts every month so every collection builds repeatable desire and authority.',
+    impactLabel: 'Repeatable Content Engine',
   },
   {
     index: '02',
-    title: 'Social Production & Full Management',
+    title: 'Social Management & Search Authority',
     detail:
-      'End to end Reels production, lookbook scripting, and daily social media management built to close the gap toward 80K to 200K followers.',
+      'Combine daily social media management with SEO, Local SEO for Pakistan and Dubai, GEO, and AIO to close the gap toward 80K to 200K reach.',
     impactLabel: 'Consistent Niche Scale',
   },
   {
     index: '03',
     title: 'Conversion Funnel & Targeted Paid Ads',
     detail:
-      'Install a complete discover to purchase funnel powered by Meta and TikTok ads driving ready buyers straight to shoppable pages.',
+      'Install a complete discover to purchase funnel powered by Meta and TikTok ads targeting Pakistan, UAE, and diaspora buyers straight to your collections.',
     impactLabel: 'Predictable Daily Revenue',
   },
   {
@@ -305,7 +308,7 @@ export const PAID_ASSETS_STRENGTHS: AuditItem[] = [
     index: '01',
     title: 'Meta Verified Couture Credibility',
     detail:
-      'Your verified @byfiftyseven handle with 15.7K organic followers signals instant authenticity to discerning UAE, Kuwaiti, Saudi, and Qatari clientele.',
+      'Your verified @byfiftyseven handle with 15.7K organic followers signals instant authenticity to discerning Pakistani, Emirati, Saudi, and Qatari clientele.',
   },
   {
     index: '02',
@@ -317,7 +320,7 @@ export const PAID_ASSETS_STRENGTHS: AuditItem[] = [
     index: '03',
     title: 'Conscious Brand Philosophy',
     detail:
-      'Design freely & consciously anchors fifty seven in thoughtful slow fashion, appealing strongly to modern Emirati women seeking longevity over disposable trends.',
+      'Design freely & consciously anchors fifty seven in thoughtful slow fashion, appealing strongly to modern women seeking longevity over disposable trends.',
   },
   {
     index: '04',
@@ -327,36 +330,36 @@ export const PAID_ASSETS_STRENGTHS: AuditItem[] = [
   },
   {
     index: '05',
-    title: 'Existing Worldwide Shipping Promise',
+    title: 'Dual Pakistan & K57 Dubai Footprint',
     detail:
-      'Global fulfillment capability is already established in your bio, unlocking high basket value orders across London, Riyadh, Doha, and Manama.',
+      'Pakistan roots paired with K57 Dubai presence and worldwide shipping unlock high basket value orders across Karachi, Lahore, Dubai, Riyadh, and London.',
   },
 ];
 
 export const STRATEGIC_LEAKS_FIXED: AuditItem[] = [
   {
     index: '01',
-    title: 'No Website or Dedicated Collection Landing Pages',
+    title: 'Low Content Cadence & Weak Reel Repeatability',
     detail:
-      'Launching the full storefront and dedicated collection landing pages eliminates the Coming Soon dead end and unlocks instant worldwide mobile checkout.',
+      'Replacing sporadic posting with 12 scripted Reels and 8 curated posts every month turns isolated viral spikes into predictable weekly buyer reach.',
   },
   {
     index: '02',
     title: 'Zero Conversion Funnel & Zero Paid Ads',
     detail:
-      'Installing structured awareness to checkout funnels alongside targeted Meta and TikTok ads ensures winning designs reach ready buyers daily instead of waiting on luck.',
+      'Installing structured awareness to purchase funnels alongside targeted Meta and TikTok ads ensures winning designs reach ready buyers daily instead of waiting on luck.',
   },
   {
     index: '03',
-    title: 'Social Media Underleveraged Since 2018 (15.7K vs. 100K+)',
+    title: 'Social Media Underleveraged Since 2018 (15.7K vs. 200K+)',
     detail:
-      'With only 134 posts since 2018, structured social media production and daily management bridge the massive gap from 15.7K toward the 50K floor and 80K to 200K tier.',
+      'With only 134 posts since 2018, structured production and daily management bridge the gap from 15.7K toward the 50K floor and 80K to 200K tier.',
   },
   {
     index: '04',
-    title: 'No Search Presence & Disconnected DM Handling',
+    title: 'Weak Search Presence & Disconnected DM Handling',
     detail:
-      'Adding Google Search, AI discovery schema, and structured WhatsApp tailoring triage ensures zero inquiries slip through crowded Instagram message requests.',
+      'Adding SEO, Local SEO for Pakistan and Dubai, GEO, AIO, and structured WhatsApp tailoring triage ensures zero inquiries slip through crowded Instagram DMs.',
   },
   {
     index: '05',
@@ -369,6 +372,59 @@ export const STRATEGIC_LEAKS_FIXED: AuditItem[] = [
 export const COMPETITORS: CompetitorProfile[] = [
   {
     index: '01',
+    market: 'Local Pakistan',
+    name: 'Zainab Shamsi Studio',
+    domainLabel: 'zainabshamsi.com',
+    domainUrl: 'https://www.zainabshamsi.com',
+    positioning:
+      'Karachi DHA Phase 8 luxury pret and fusion studio founded in March 2024 that rapidly scaled past 221K followers with international shipping.',
+    howTheyCaptureDemand:
+      'Proves newer labels overtake legacy houses through relentless Reels cadence, polished styling shoots, and aggressive performance funnels.',
+    counterStrategy:
+      'Leverage fifty seven’s eight year craft depth and K57 Dubai footprint with consistent weekly Reels and conversion focused paid acquisition.',
+  },
+  {
+    index: '02',
+    market: 'Local Pakistan',
+    name: 'Maria Sajjad',
+    domainLabel: 'mariasajjad.com',
+    domainUrl: 'https://www.mariasajjad.com',
+    positioning:
+      'Hand painted and hand embellished couture label commanding 500K+ followers on its main account while even its secondary account matches 15K.',
+    howTheyCaptureDemand:
+      'Owns a sharp artisanal differentiation story where macro craft videos justify premium pricing across formal, nikkah, and festive buyers.',
+    counterStrategy:
+      'Turn fifty seven’s talli embroidery, mukhawar artistry, and conscious tailoring into repeatable craft storytelling that scales primary brand authority.',
+  },
+  {
+    index: '03',
+    market: 'Local Pakistan',
+    name: 'Mubashira Usman',
+    domainLabel: 'mubashirausman.com',
+    domainUrl: 'https://www.mubashirausman.com',
+    positioning:
+      'Established Pakistani designer wear house (247K+ followers) operating across basic wear, luxury pret, couture, and bridal via studio and e commerce.',
+    howTheyCaptureDemand:
+      'Captures repeat multi occasion shoppers through structured category merchandising, clear digital lookbooks, and continuous seasonal launches.',
+    counterStrategy:
+      'Present Abayas, Mukhawar, Sportwear, Outfits, and Redesigned through structured seasonal campaigns, cohesive lookbooks, and VIP waitlists.',
+  },
+  {
+    index: '04',
+    market: 'Local Pakistan',
+    name: 'MARIA.B.',
+    domainLabel: 'mariab.pk',
+    domainUrl: 'https://www.mariab.pk',
+    positioning:
+      'Category scale benchmark (5.6M+ followers) illustrating the commercial reach of full ecosystem fashion marketing across Pakistan and abroad.',
+    howTheyCaptureDemand:
+      'Dominates search rankings, seasonal drops, creator amplification, and full funnel Meta retargeting to convert high volume demand daily.',
+    counterStrategy:
+      'Adopt disciplined full funnel marketing systems while winning discerning buyers who prefer fifty seven’s boutique exclusivity over mass retail.',
+  },
+  {
+    index: '05',
+    market: 'UAE & GCC',
     name: 'Mauzan',
     domainLabel: 'mauzan.com',
     domainUrl: 'https://www.mauzan.com',
@@ -380,7 +436,8 @@ export const COMPETITORS: CompetitorProfile[] = [
       'Position fifty seven as the fresh, conscious contemporary atelier offering bespoke craftsmanship without legacy stiffness or slow retail overhead.',
   },
   {
-    index: '02',
+    index: '06',
+    market: 'UAE & GCC',
     name: 'Boksha',
     domainLabel: 'boksha.com',
     domainUrl: 'https://www.boksha.com',
@@ -389,10 +446,11 @@ export const COMPETITORS: CompetitorProfile[] = [
     howTheyCaptureDemand:
       'Captures generic high intent Google queries through sheer category volume, instant filtering, and streamlined GCC courier checkout.',
     counterStrategy:
-      'Win direct traffic to fifty seven without paying marketplace commissions by launching fast collection pages and proprietary 57ers drop exclusivity.',
+      'Win direct brand demand for fifty seven without marketplace commissions through strong SEO, paid retargeting, and proprietary 57ers drop exclusivity.',
   },
   {
-    index: '03',
+    index: '07',
+    market: 'UAE & GCC',
     name: 'Hanayen',
     domainLabel: 'hanayen.com',
     domainUrl: 'https://www.hanayen.com',
@@ -404,7 +462,8 @@ export const COMPETITORS: CompetitorProfile[] = [
       'Capture younger modern collectors through dynamic Reels storytelling, conscious fabric narratives, and personalized WhatsApp fitting concierge.',
   },
   {
-    index: '04',
+    index: '08',
+    market: 'UAE & GCC',
     name: 'Hessa Falasi',
     domainLabel: 'hessafalasi.com',
     domainUrl: 'https://www.hessafalasi.com',
@@ -416,14 +475,15 @@ export const COMPETITORS: CompetitorProfile[] = [
       'Outshine minimalism with fifty seven’s richer embroidered mukhawars, lace work, and versatile Sportwear to Redesigned capsule storytelling.',
   },
   {
-    index: '05',
+    index: '09',
+    market: 'UAE & GCC',
     name: 'Nuna Atelier',
     domainLabel: 'nunaatelier.com',
     domainUrl: 'https://www.nunaatelier.com',
     positioning:
       'Contemporary Dubai boutique label blending luxe wool blends and transitional outerwear for everyday to evening dressing.',
     howTheyCaptureDemand:
-      'Retains repeat seasonal clients via curated email drops, editorial lookbooks, and consistent Harper’s Bazaar Arabia visibility.',
+      'Retains repeat seasonal clients via curated email drops, editorial lookbooks, and consistent regional luxury press visibility.',
     counterStrategy:
       'Pair editorial PR seeding with a disciplined VIP WhatsApp drop club so fifty seven sells out micro batches before paid saturation.',
   },
@@ -440,10 +500,10 @@ export const GROWTH_SERVICES: GrowthServiceNode[] = [
     problemSolved:
       'Launched in 2018 with only 134 posts and 15.7K followers, inconsistent social production leaves this 50K to 200K niche potential largely untapped.',
     execution:
-      'Full social media production and daily account management: weekly couture Reels scripts, macro embroidery hooks, carousel lookbooks, and drop cadence.',
+      'Pre production, photo and video shoots, post production for 12 Reels and 8 static or carousel posts monthly, plus full Instagram and Facebook management.',
     commercialOutcome:
       'Compounds organic reach toward 80K to 100K+ followers while generating daily high intent profile traffic.',
-    monthlyPriceAed: 3200,
+    monthlyPricePkr: 90000,
     orbitAngleRad: 0,
     orbitRadius: 3.1,
     orbitElevation: 0.55,
@@ -452,17 +512,17 @@ export const GROWTH_SERVICES: GrowthServiceNode[] = [
   {
     id: 'storefront-conversion',
     index: '02',
-    title: 'E Commerce Website & Collection Landing Pages',
-    shortLabel: 'Website & Pages',
-    classification: 'Direct Revenue Infrastructure',
+    title: 'Post Production, Reels Editing & Creative Design',
+    shortLabel: 'Post Production',
+    classification: 'Editorial Craft & Visual Identity',
     categories: ['conversion'],
     problemSolved:
-      'There is currently no live website or dedicated landing page, forcing visitors onto a Coming Soon wall and slow manual Instagram DMs.',
+      'Strong couture pieces lose impact without cinematic pacing, color grading, sound design, and repeatable editorial hooks that turn viewers into buyers.',
     execution:
-      'Custom e commerce website launch, high converting landing pages across all 6 product lines, custom length selector, Apple Pay, and worldwide shipping.',
+      'Professional Reels editing, color grading, audio synchronization, motion typography, and 8 static or carousel creative layouts tailored for Instagram and Facebook.',
     commercialOutcome:
-      'Turns browsing curiosity into self serve global orders 24 hours a day with seamless mobile checkout.',
-    monthlyPriceAed: 2400,
+      'Elevates brand perception across Pakistan and UAE so every Reel holds attention and drives qualified enquiries.',
+    monthlyPricePkr: 50000,
     orbitAngleRad: (Math.PI * 2) / 8,
     orbitRadius: 3.35,
     orbitElevation: 0.25,
@@ -471,17 +531,17 @@ export const GROWTH_SERVICES: GrowthServiceNode[] = [
   {
     id: 'local-search-geo',
     index: '03',
-    title: 'Local Search, Maps & AI Discovery (GEO)',
-    shortLabel: 'Search & GEO',
+    title: 'SEO, Local SEO, GEO & AI Discovery (AIO)',
+    shortLabel: 'SEO, GEO & AIO',
     classification: 'High Intent Organic Discovery',
     categories: ['trust'],
     problemSolved:
-      'International and local shoppers searching Google or AI assistants for Emirati mukhawar Dubai find Boksha or Mauzan instead of fifty seven.',
+      'Shoppers across Pakistan, Dubai, and global hubs searching Google or AI assistants for modest luxury find local and UAE rivals instead of fifty seven.',
     execution:
-      'Technical schema markup, bilingual collection SEO copy, Google Business Profile optimization, and structured press citations for generative search engines.',
+      'Technical and on page SEO, Local SEO for Pakistan and K57 Dubai, structured schema markup, and Generative plus AI Search Optimization (GEO and AIO).',
     commercialOutcome:
-      'Captures zero ad cost organic traffic from shoppers actively searching to buy luxury abayas and mukhawars.',
-    monthlyPriceAed: 1800,
+      'Captures zero ad cost organic traffic from shoppers actively searching to buy modest couture, abayas, and mukhawars.',
+    monthlyPricePkr: 50000,
     orbitAngleRad: (Math.PI * 4) / 8,
     orbitRadius: 3.15,
     orbitElevation: 0.65,
@@ -490,17 +550,17 @@ export const GROWTH_SERVICES: GrowthServiceNode[] = [
   {
     id: 'paid-acquisition',
     index: '04',
-    title: 'Full Funnel Paid Ads & Retargeting Engine',
+    title: 'Full Funnel Paid Ads & Performance Marketing',
     shortLabel: 'Funnel & Paid Ads',
     classification: 'Scalable Buyer Acquisition',
     categories: ['demand', 'conversion'],
     problemSolved:
       'Zero paid ads and zero conversion funnel leave collections exposed to organic feed fluctuations instead of scaling predictably toward 150K to 200K reach.',
     execution:
-      'End to end Meta and TikTok ad campaigns, dynamic catalog retargeting, and full funnel landing page sequences across UAE, KSA, Qatar, Kuwait, and London.',
+      'End to end Meta and TikTok performance campaigns, dynamic catalog retargeting, and segmented audience scaling across Pakistan, UAE, KSA, Qatar, and London.',
     commercialOutcome:
       'Drives steady daily storefront traffic and profitable return on ad spend without resorting to margin killing discount codes.',
-    monthlyPriceAed: 2200,
+    monthlyPricePkr: 55000,
     orbitAngleRad: (Math.PI * 6) / 8,
     orbitRadius: 3.3,
     orbitElevation: 0.15,
@@ -519,7 +579,7 @@ export const GROWTH_SERVICES: GrowthServiceNode[] = [
       'One tap Instagram to WhatsApp routing, curated sizing reply templates, digital fabric cards, and automated order status check ins.',
     commercialOutcome:
       'Shortens inquiry to payment time from days to minutes while preserving bespoke white glove atelier hospitality.',
-    monthlyPriceAed: 1400,
+    monthlyPricePkr: 30000,
     orbitAngleRad: (Math.PI * 8) / 8,
     orbitRadius: 3.1,
     orbitElevation: 0.5,
@@ -538,7 +598,7 @@ export const GROWTH_SERVICES: GrowthServiceNode[] = [
       'Private 57ers WhatsApp broadcast club, email lookbook previews, 48 hour pre order windows before Eid and Ramadan, and personal styling anniversaries.',
     commercialOutcome:
       'Drives high margin repeat orders from existing admirers at near zero acquisition cost.',
-    monthlyPriceAed: 1300,
+    monthlyPricePkr: 25000,
     orbitAngleRad: (Math.PI * 10) / 8,
     orbitRadius: 3.35,
     orbitElevation: 0.3,
@@ -547,17 +607,17 @@ export const GROWTH_SERVICES: GrowthServiceNode[] = [
   {
     id: 'creator-seeding',
     index: '07',
-    title: 'Creator Seeding & Khaleeji Stylist PR',
+    title: 'Creator Seeding & Regional Stylist PR',
     shortLabel: 'Creator PR',
     classification: 'Cultural Authority & Proof',
     categories: ['demand', 'trust'],
     problemSolved:
-      'New collections need external editorial validation from respected GCC stylists and modest fashion voices to accelerate first time buyer trust.',
+      'New collections need external editorial validation from respected Pakistani and GCC stylists to accelerate first time buyer trust.',
     execution:
-      'Curated gifting program to vetted UAE and GCC fashion tastemakers paired with trackable collection landing pages and styling reels.',
+      'Curated gifting program to vetted Pakistan and UAE fashion tastemakers paired with trackable campaign links and collaborative styling reels.',
     commercialOutcome:
       'Expands social proof beyond owned channels and feeds fresh high converting user content into paid retargeting.',
-    monthlyPriceAed: 1200,
+    monthlyPricePkr: 25000,
     orbitAngleRad: (Math.PI * 12) / 8,
     orbitRadius: 3.15,
     orbitElevation: 0.6,
@@ -571,12 +631,12 @@ export const GROWTH_SERVICES: GrowthServiceNode[] = [
     classification: 'Executive Commercial Clarity',
     categories: ['trust', 'conversion'],
     problemSolved:
-      'Vanity metrics like views and likes hide which garments, Reels, and regions actually produce fulfilled AED sales.',
+      'Vanity metrics like views and likes hide which garments, Reels, and regions actually produce fulfilled PKR sales.',
     execution:
       'Server side Meta pixel, GA4 e commerce events, WhatsApp assisted order tagging, and monthly executive revenue briefings.',
     commercialOutcome:
-      'Every marketing dirham is tied directly to real orders, average basket size, and stock sell through velocity.',
-    monthlyPriceAed: 1000,
+      'Every marketing rupee is tied directly to real orders, average basket size, and stock sell through velocity.',
+    monthlyPricePkr: 25000,
     orbitAngleRad: (Math.PI * 14) / 8,
     orbitRadius: 3.3,
     orbitElevation: 0.2,
@@ -587,35 +647,35 @@ export const GROWTH_SERVICES: GrowthServiceNode[] = [
 export const CHAPTER_05_PILLARS: PillarCard[] = [
   {
     index: '01',
-    title: 'Verified Google & GCC Directory Trust',
+    title: 'Verified Google & Local Directory Trust',
     summary:
-      'Establish authoritative brand search presence so collectors looking up fifty seven UAE or Emirati couture ateliers see curated imagery, verified shipping assurance, and glowing buyer reviews.',
+      'Establish authoritative brand search presence so collectors looking up fifty seven across Pakistan and Dubai K57 see curated imagery, verified shipping assurance, and glowing buyer reviews.',
     deliverables: [
-      'Complete Google Business & regional luxury directory verification',
+      'Complete Google Business Profile and regional luxury directory verification',
       'Automated post delivery review requests via WhatsApp after garment arrival',
-      'Rich brand knowledge panel signals linking Instagram, storefront, and press',
+      'Rich brand knowledge panel signals linking Instagram, official channels, and press',
     ],
   },
   {
     index: '02',
-    title: 'Technical SEO & Generative AI Search (GEO)',
+    title: 'Technical SEO, GEO & AI Discovery (AIO)',
     summary:
       'Structure product metadata and editorial guides so both Google Search and AI shopping assistants recommend fifty seven for conscious abayas and hand embroidered mukhawars.',
     deliverables: [
       'Product schema markup covering pricing, availability, fabric, and global delivery',
-      'Editorial landing guides for Emirati mukhawar craftsmanship and modest couture',
-      'Clean bilingual keyword architecture targeting UAE, KSA, Qatar, and UK demand',
+      'Editorial brand guides for modest couture craftsmanship and search entity authority',
+      'Clean keyword architecture targeting Pakistan, UAE, KSA, Qatar, and UK demand',
     ],
   },
   {
     index: '03',
-    title: 'Direct Storefront Conversion Care',
+    title: 'Direct Enquiry & Buyer Conversion Care',
     summary:
-      'Replace the Coming Soon bottleneck with a refined mobile shopping experience built specifically for couture buyers who value clarity, speed, and bespoke reassurance.',
+      'Turn high intent search and social clicks into smooth orders by aligning sizing clarity, transparent shipping communication, and rapid WhatsApp atelier assistance.',
     deliverables: [
-      'Instant mobile load times with zero friction checkout and Apple Pay support',
-      'Interactive length, size, and modest fit guidance right on every product page',
-      'Live WhatsApp atelier button on every garment card for custom requests',
+      'Structured DM to WhatsApp conversion routing with instant sizing and fabric guidance',
+      'Clear global shipping and custom tailoring communication across every campaign',
+      'Tracked conversion tagging connecting search and social discovery directly to sales',
     ],
   },
 ];
@@ -660,7 +720,7 @@ export const PERFORMANCE_FUNNEL: FunnelStage[] = [
   {
     step: 'Stage 01',
     stageName: 'Discover',
-    objective: 'Introduce fifty seven craft to high net worth modest fashion shoppers across UAE, GCC, and Europe.',
+    objective: 'Introduce fifty seven craft to high net worth modest fashion shoppers across Pakistan, UAE, GCC, and Europe.',
     channelMix: 'Couture Reels · Creator Seeding · Search & AI Discovery',
     conversionMetric: 'Qualified Profile Visits & Collection Views',
   },
@@ -674,9 +734,9 @@ export const PERFORMANCE_FUNNEL: FunnelStage[] = [
   {
     step: 'Stage 03',
     stageName: 'Visit / Enquire / Buy',
-    objective: 'Close orders seamlessly via instant mobile checkout or white glove WhatsApp tailoring concierge.',
-    channelMix: 'Direct Storefront Checkout · WhatsApp Payment Links',
-    conversionMetric: 'Completed AED Orders & Custom Fitting Deposits',
+    objective: 'Close orders seamlessly through direct online ordering or white glove WhatsApp tailoring concierge.',
+    channelMix: 'Direct Ordering · WhatsApp Concierge & Payment Links',
+    conversionMetric: 'Completed PKR Orders & Custom Fitting Deposits',
   },
   {
     step: 'Stage 04',
@@ -691,25 +751,25 @@ export const ROADMAP_PHASES: RoadmapPhase[] = [
   {
     phaseNumber: 'Phase 01',
     timeframe: 'Months 1 to 2',
-    title: 'Foundation, Storefront Launch & Concierge Flow',
-    focus: 'Eliminate the Coming Soon leak and capture existing 15.7K demand immediately.',
+    title: 'Foundation, Brand Audit & Production Launch',
+    focus: 'Diagnose Pakistan and K57 Dubai positioning, launch consistent content production, and capture current 15.7K demand immediately.',
     milestones: [
-      'Launch shoppable mobile storefront across all 6 core collections with worldwide shipping',
+      'Complete Instagram, competitor, and positioning audit across Pakistan and K57 Dubai markets',
       'Deploy server side Meta pixel, GA4 e commerce tracking, and WhatsApp order tagging',
       'Roll out structured DM to WhatsApp concierge scripts and custom sizing templates',
-      'Publish foundational SEO schema and optimize @byfiftyseven bio conversion architecture',
+      'Publish foundational SEO, Local SEO, GEO, and AIO schema alongside @byfiftyseven bio conversion upgrades',
     ],
   },
   {
     phaseNumber: 'Phase 02',
     timeframe: 'Months 3 to 4',
     title: 'Demand Acceleration, Creator PR & Search Authority',
-    focus: 'Scale high margin acquisition beyond existing followers across GCC and global hubs.',
+    focus: 'Scale high margin acquisition beyond existing followers across Pakistan, UAE, GCC, and global hubs.',
     milestones: [
-      'Launch full funnel Meta and TikTok collection campaigns targeting UAE, KSA, Qatar, and UK',
-      'Execute curated creator seeding drops with Khaleeji stylists tied to trackable URLs',
+      'Launch full funnel Meta and TikTok collection campaigns segmented for Pakistan, UAE, KSA, Qatar, and UK',
+      'Execute curated creator seeding drops with Pakistani and Khaleeji stylists tied to trackable URLs',
       'Activate 57ers VIP WhatsApp waitlist and early access preview drops',
-      'Expand bilingual search and AI discovery guides around bespoke Emirati mukhawars',
+      'Expand search and AI discovery guides around bespoke modest couture and mukhawars',
     ],
   },
   {
@@ -731,7 +791,7 @@ export const ACCOUNTABILITY_PILLARS: AccountabilityPillar[] = [
     index: '01',
     pillar: 'Attention',
     questionAnswered: 'Are the right luxury buyers stopping to admire fifty seven?',
-    metricsTracked: '3 second Reels hold rate, profile visits, saves, and non follower GCC reach',
+    metricsTracked: '3 second Reels hold rate, profile visits, saves, and non follower Pakistan and GCC reach',
   },
   {
     index: '02',
@@ -742,13 +802,13 @@ export const ACCOUNTABILITY_PILLARS: AccountabilityPillar[] = [
   {
     index: '03',
     pillar: 'Commercial Outcomes Tied to Real Sales',
-    questionAnswered: 'How much actual AED revenue did the growth system generate this month?',
-    metricsTracked: 'Fulfilled storefront orders, WhatsApp assisted sales, average order value, and repeat 57ers share',
+    questionAnswered: 'How much actual PKR revenue did the growth system generate this month?',
+    metricsTracked: 'Fulfilled direct orders, WhatsApp assisted sales, average order value, and repeat 57ers share',
   },
 ];
 
-export const INVESTMENT_CURRENCY = 'AED';
-export const TOTAL_MONTHLY_INVESTMENT = 14500;
+export const INVESTMENT_CURRENCY = 'PKR';
+export const TOTAL_MONTHLY_INVESTMENT = 350000;
 
 export const OPTIONAL_ADDONS: AddOnItem[] = [
   {
@@ -762,25 +822,25 @@ export const OPTIONAL_ADDONS: AddOnItem[] = [
     index: '02',
     title: 'Multi Currency Duty & Express Global Courier Sync',
     scopeSummary:
-      'Automated landed duty calculation at checkout across GBP, USD, SAR, KWD, and QAR with live DHL Express tracking.',
+      'Automated landed duty calculation at checkout across PKR, AED, GBP, USD, SAR, and QAR with live express tracking.',
     pricingNote: 'Custom quotation required',
   },
   {
     index: '03',
-    title: 'On Location Dubai Editorial Lookbook Production',
+    title: 'On Location Editorial Lookbook Campaign Shoot',
     scopeSummary:
-      'Full day studio or architectural villa campaign shoot with art direction, lighting crew, and multi season asset library.',
+      'Full day studio or architectural villa campaign shoot in Pakistan or Dubai with art direction, lighting crew, and multi season asset library.',
     pricingNote: 'Custom quotation required',
   },
 ];
 
 export const CLIENT_RESPONSIBILITIES: string[] = [
   'Provide timely garment samples, fabric notes, and pricing confirmations prior to new collection launches.',
-  'Maintain responsive atelier fulfillment and quality inspection timelines for UAE and worldwide orders.',
+  'Maintain responsive atelier fulfillment and quality inspection timelines for Pakistan, UAE, and worldwide orders.',
   'Fund paid media ad spend directly through the brand ad account (media spend remains separate from the monthly retainer).',
   'Designate one primary decision maker for weekly creative sign offs and monthly executive commercial reviews.',
 ];
 
-export function formatAed(amount: number): string {
+export function formatPkr(amount: number): string {
   return `${INVESTMENT_CURRENCY} ${amount.toLocaleString('en-US')}`;
 }

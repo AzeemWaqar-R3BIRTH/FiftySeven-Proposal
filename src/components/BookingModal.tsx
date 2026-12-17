@@ -145,7 +145,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({ open, onClose }) => 
                 type="text"
                 value={preferredChannelNote}
                 onChange={(e) => setPreferredChannelNote(e.target.value)}
-                placeholder="Weekday afternoon UAE time"
+                placeholder="Weekday afternoon PKT or UAE time"
                 className="mt-1.5 w-full border border-[#093B32]/25 bg-white px-3.5 py-2 text-sm text-[#093B32] focus:border-[#093B32] focus:outline-none"
               />
             </div>
@@ -159,7 +159,7 @@ export const BookingModal: React.FC<BookingModalProps> = ({ open, onClose }) => 
                 type="text"
                 value={includeAddOnNotes}
                 onChange={(e) => setIncludeAddOnNotes(e.target.value)}
-                placeholder="Mukhawar capsule launch timing or storefront details"
+                placeholder="Mukhawar capsule launch timing or campaign priorities"
                 className="mt-1.5 w-full border border-[#093B32]/25 bg-white px-3.5 py-2 text-sm text-[#093B32] focus:border-[#093B32] focus:outline-none"
               />
             </div>
